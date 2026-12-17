@@ -1,0 +1,519 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "orbui",
+  "homepage": "https://orbui.dev",
+  "items": [
+    {
+      "name": "streaming-text",
+      "type": "registry:component",
+      "title": "Streaming Text",
+      "description": "Tokens fade in from a soft blur as an LLM response streams in.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/streaming-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text-shimmer",
+      "type": "registry:component",
+      "title": "Text Shimmer",
+      "description": "A highlight sweeps across a label to show work in progress.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/text-shimmer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "type": "registry:component",
+      "title": "Thinking",
+      "description": "A live reasoning trace: the current step, a running timer, then it folds into “Thought for Ns”.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/thinking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:component",
+      "title": "Tool Call",
+      "description": "Shows an agent's function call moving from queued to running to done or failed.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/tool-call.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "An auto-growing chat input whose send button turns into a stop button.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/prompt-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-steps",
+      "type": "registry:component",
+      "title": "Agent Steps",
+      "description": "A plan checklist where the connecting line fills as an agent completes each step.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/agent-steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "An animated gradient orb for voice agents that reacts to state and audio level.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/voice-orb.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/webgl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "typing-indicator",
+      "type": "registry:component",
+      "title": "Typing Indicator",
+      "description": "Three dots bouncing in a staggered wave.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/typing-indicator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:component",
+      "title": "Citation",
+      "description": "An inline source chip that opens a preview card on hover or focus.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/citation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "suggestion-chips",
+      "type": "registry:component",
+      "title": "Suggestion Chips",
+      "description": "Starter prompts that cascade in and lift on hover.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/suggestion-chips.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:component",
+      "title": "Chat Message",
+      "description": "User and assistant messages that arrive from their own side, with the reply streaming in word by word.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/chat-message.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message Actions",
+      "description": "Copy, regenerate and feedback buttons with small rewards.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/message-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "attachment-chip",
+      "type": "registry:component",
+      "title": "Attachment Chip",
+      "description": "A file chip with an upload ring that resolves into a check.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/attachment-chip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:component",
+      "title": "Animated Number",
+      "description": "Digits roll into place like an odometer when the value changes.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/animated-number.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context Meter",
+      "description": "A ring showing how much of the model's context window is used.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/context-meter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "response-skeleton",
+      "type": "registry:component",
+      "title": "Response Skeleton",
+      "description": "Placeholder lines that cascade in and shimmer while a reply loads.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/response-skeleton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "An AI-response code block that streams in line by line and folds long snippets.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/code-block.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "orb-halo",
+      "type": "registry:component",
+      "title": "Halo Rings",
+      "description": "Thin rings of light ripple out from a dark core like sound waves, and drift inward while it listens.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/orb-halo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/webgl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "image-bloom",
+      "type": "registry:component",
+      "title": "Ink Bloom",
+      "description": "The image spreads outward from a few seed points, like ink blooming in water.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/image-bloom.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/webgl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:component",
+      "title": "Status Pill",
+      "description": "Pairs any agent-state loader with a shimmering label and rolling dots.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/status-pill.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+/* ============================================================
+   THEME — DARK (default)
+   Same token names, same order as theme-light.css.
+   Activated by <html data-theme="dark">.
+
+   One layer ladder for the site and every component, orbs and
+   agent states included (see docs/design-system.md):
+
+     0 page     #000     the site background
+     1 tile     #141414  where a component is shown (28px corners)
+     2 card     #262626  every component's own surface (20px corners)
+     3 control  #333333  chips, secondary buttons, bubbles (pills)
+
+   Each layer is a step lighter than the one it sits on. Flat
+   fills only: no gradients, no outlines. White primary buttons,
+   monochrome accent; orbs and dot states draw in --text-primary.
+   ============================================================ */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ── 0. LAYERS ──────────────────────────────────────────── */
+
+  --layer-page:          #000000;
+  --layer-tile:          #141414;
+  --layer-card:          #262626;
+  --layer-control:       #333333;
+  --layer-control-hover: #3d3d3d;
+  --layer-control-on:    #4a4a4a;
+
+  /* ── 1. SEMANTIC ────────────────────────────────────────── */
+
+  --surface-sunken:       #0a0a0a;
+  --surface-app:          var(--layer-page);
+  --surface-panel:        var(--layer-tile);
+  --surface-raised:       #1b1b1b;
+  --surface-raised-hover: #262626;
+  --surface-selected:     #262626;
+  --surface-overlay:      var(--layer-card);
+  --surface-inverse:      #ffffff;
+
+  --text-primary:   #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-tertiary:  #9a9a9a;
+  --text-muted:     #7a7a7a;
+  --text-disabled:  #4a4a4a;
+  --text-inverse:   #000000;
+  --text-on-accent: #000000;
+  --text-brand:     #e5e5e5;
+  --text-link:      var(--text-primary);
+  --text-success:   var(--green-400);
+  --text-danger:    var(--red-300);
+  --text-warning:   var(--amber-500);
+
+  --fill-faint:    rgba(255, 255, 255, 0.02);
+  --fill-subtle:   rgba(255, 255, 255, 0.035);
+  --fill-muted:    rgba(255, 255, 255, 0.055);
+  --fill-default:  rgba(255, 255, 255, 0.08);
+  --fill-strong:   rgba(255, 255, 255, 0.12);
+  --fill-heavy:    rgba(255, 255, 255, 0.17);
+  --fill-contrast: rgba(255, 255, 255, 0.94);
+
+  --border-subtle:  rgba(255, 255, 255, 0.05);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong:  rgba(255, 255, 255, 0.16);
+  --border-heavy:   rgba(255, 255, 255, 0.22);
+  --border-focus:   rgba(255, 255, 255, 0.45);
+
+  --accent:         #ffffff;
+  --accent-subtle:  rgba(255, 255, 255, 0.08);
+  --accent-glow:    rgba(255, 255, 255, 0.14);
+  --info:           var(--blue-300);
+  --info-subtle:    rgba(95, 168, 255, 0.12);
+  --success:        var(--green-500);
+  --success-subtle: rgba(111, 224, 80, 0.12);
+  --danger:         var(--red-500);
+  --danger-subtle:  rgba(239, 68, 68, 0.12);
+  --warning:        var(--amber-500);
+  --warning-subtle: rgba(251, 191, 36, 0.12);
+  --pro:            #ffffff;   /* Pro: monochrome, like the rest of the UI */
+  --pro-yearly:     #9a9a9a;   /* Pro Yearly */
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --highlight-top: 0 0 #0000;
+
+
+  --bevel-rest:     0 0 #0000;
+  --bevel-hover:    0 0 #0000;
+  --bevel-raised: 0 0 #0000;
+  --bevel-selected: 0 0 #0000;
+
+  /* ── 2. COMPONENT ───────────────────────────────────────── */
+
+  --btn-primary-bg:           #ffffff;
+  --btn-primary-text:         var(--layer-card);
+  --btn-primary-shadow:       none;
+  --btn-primary-shadow-hover: inset 0 0 0 999px rgba(0,0,0,0.08);
+  --btn-secondary-bg:           var(--layer-control);
+  --btn-secondary-text:         #ffffff;
+  --btn-secondary-shadow:       none;
+  --btn-secondary-shadow-hover: inset 0 0 0 999px rgba(255,255,255,0.05);
+  --btn-solid-bg:   #ffffff;
+  --btn-solid-text: var(--layer-card);
+
+  --chip-bg:            var(--layer-control);
+  --chip-bg-hover:      var(--layer-control-hover);
+  --chip-bg-selected:   var(--layer-control-on);
+  --chip-text:          var(--text-muted);
+  --chip-text-hover:    #ffffff;
+  --chip-text-selected: var(--text-primary);
+
+  --card-bg:     var(--layer-card);
+  --card-border: transparent;
+  --card-shadow: none;
+
+  --frame-bg:     var(--layer-tile);
+  --frame-shadow: none;
+  --well-bg:      var(--layer-tile);
+  --well-shadow:  none;
+
+  --rail-bg:     #050505;
+  --rail-border: transparent;
+
+  --nav-bg:     rgba(0, 0, 0, 0.8);
+  --nav-shadow: none;
+
+  --input-bg:           var(--layer-control);   /* a field shows on a card */
+  --input-text:         var(--text-primary);
+  --input-shadow:       none;
+  --input-shadow-focus: none;
+
+  --bubble-user-bg:   var(--layer-control);
+  --bubble-user-text: var(--text-primary);
+
+  --popover-bg:     var(--layer-card);
+  --popover-shadow: none;
+
+  --toast-bg:     var(--layer-card);
+  --toast-shadow: none;
+  --toast-progress: #ffffff;
+
+  --skeleton-bg:        var(--fill-default);
+  --skeleton-highlight: rgba(255, 255, 255, 0.10);
+  --shimmer-base:       var(--text-muted);
+  --shimmer-highlight:  var(--text-primary);
+
+  --orb-1: var(--neutral-300);
+  --orb-2: var(--neutral-500);
+  --orb-3: var(--neutral-800);
+  --orb-4: var(--neutral-700);
+
+  /* Drawn over photos, video and the orb. Not tied to the page theme:
+     white on an image stays white in light mode too. */
+  --on-media:       var(--white);   /* lines, labels and icons over media */
+  --media-shade:    var(--black);   /* scrims, shadows and label ink on media */
+  --orb-shade:      var(--black);   /* dark core at the edge of orb gradients */
+  --orb-face:       var(--white);   /* avatar eyes, mouth and sheen */
+  --text-on-status: var(--white);   /* icons on solid success / danger fills */
+
+  /* "Get Pro" / "Upgrade" button: solid white pill with a black spark */
+  --btn-pro-bg:       #ffffff;
+  --btn-pro-bg-hover: #e5e5e5;
+  --btn-pro-edge:     transparent;
+  --btn-pro-text:     #000000;
+  --btn-pro-spark:    #000000;
+
+  --plan-card-bg:              #141414;
+  --plan-card-border:          transparent;
+  /* The pricing plan columns: near-black tops that fade into each plan's tint, in a frame a step lighter */
+  --plan-column-bg:            #060607;
+  --plan-frame-bg:             #111113;
+  /* One tint per plan: monochrome steps, no colour */
+  --plan-tint-free:     #7a7a7a;
+  --plan-tint-yearly:   #9a9a9a;
+  --plan-tint-lifetime: #f59e0b;   /* amber: the Lifetime card's gradient and seat ladder */
+
+  --meter-track: rgba(255, 255, 255, 0.07);
+  --meter-fill:  var(--accent);
+  --slider-fill: var(--neutral-700);
+  --slider-puck: #ffffff;
+
+  --toggle-track:    var(--fill-strong);
+  --toggle-track-on: var(--accent);
+  --toggle-thumb:    #000000;
+
+  --scrollbar-thumb: #262626;
+}

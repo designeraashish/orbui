@@ -1,0 +1,192 @@
+/* ============================================================
+   THEME — LIGHT
+   Semantic + component tokens. Every token here MUST also exist
+   in theme-dark.css, in the same order.
+
+   Same layer ladder as the dark theme (see docs/design-system.md),
+   mirrored: page white, tiles light grey, cards white, controls grey.
+
+   Look: clean white page, soft grey frames with white insides,
+   hairline borders, solid black pill buttons and a monochrome
+   accent: color is reserved for status (success, warning, danger).
+
+   Layers:
+     1. Semantic  — surface / text / fill / border / status / effects
+     2. Component — button, chip, card, frame, rail, input, bubble,
+                    popover, toast, skeleton, shimmer, orb, meter,
+                    slider, toggle
+   Components prefer component tokens, then semantic ones.
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── 0. LAYERS ──────────────────────────────────────────── */
+
+  --layer-page:          #ffffff;
+  --layer-tile:          #f3f3f4;
+  --layer-card:          #ffffff;
+  --layer-control:       #f1f1f2;
+  --layer-control-hover: #e8e8ea;
+  --layer-control-on:    #dcdcdf;
+
+  /* ── 1. SEMANTIC ────────────────────────────────────────── */
+
+  --surface-sunken:       #f4f4f5;
+  --surface-app:          #ffffff;
+  --surface-panel:        #ffffff;
+  --surface-raised:       #f4f4f5;
+  --surface-raised-hover: #ececee;
+  --surface-selected:     #ffffff;
+  --surface-overlay:      #ffffff;
+  --surface-inverse:      #111113;
+
+  --text-primary:   #111113;
+  --text-secondary: #3b3b40;
+  --text-tertiary:  #5f5f66;
+  --text-muted:     #71717a; /* 4.8:1 on white; #7c7c84 fell just short of AA for body text */
+  --text-disabled:  #b4b4ba;
+  --text-inverse:   #ffffff;
+  --text-on-accent: #ffffff;
+  --text-brand:     #3f3f46;
+  --text-link:      var(--text-primary);
+  --text-success:   var(--green-700);
+  --text-danger:    var(--red-600);
+  --text-warning:   var(--amber-700);
+
+  --fill-faint:    rgba(17, 17, 19, 0.02);
+  --fill-subtle:   rgba(17, 17, 19, 0.035);
+  --fill-muted:    rgba(17, 17, 19, 0.05);
+  --fill-default:  rgba(17, 17, 19, 0.07);
+  --fill-strong:   rgba(17, 17, 19, 0.1);
+  --fill-heavy:    rgba(17, 17, 19, 0.15);
+  --fill-contrast: rgba(17, 17, 19, 0.92);
+
+  --border-subtle:  rgba(17, 17, 19, 0.06);
+  --border-default: rgba(17, 17, 19, 0.09);
+  --border-strong:  rgba(17, 17, 19, 0.14);
+  --border-heavy:   rgba(17, 17, 19, 0.22);
+  --border-focus:   rgba(17, 17, 19, 0.4);
+
+  --accent:         #18181b;
+  --accent-subtle:  rgba(17, 17, 19, 0.06);
+  --accent-glow:    rgba(17, 17, 19, 0.12);
+  --info:           var(--blue-600);
+  --info-subtle:    rgba(31, 111, 214, 0.08);
+  --success:        var(--green-500);
+  --success-subtle: rgba(34, 197, 94, 0.12);
+  --danger:         var(--red-600);
+  --danger-subtle:  rgba(220, 38, 38, 0.08);
+  --warning:        var(--amber-700);
+  --warning-subtle: rgba(251, 191, 36, 0.16);
+  --pro:            #111113;   /* Pro: monochrome, like the rest of the UI */
+  --pro-yearly:     #5f5f66;   /* Pro Yearly */
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --highlight-top: 0 0 #0000;
+
+  --bevel-rest:     0 0 #0000;
+  --bevel-hover:    0 0 #0000;
+  --bevel-raised: 0 0 #0000;
+  --bevel-selected: 0 0 #0000;
+
+  /* ── 2. COMPONENT ───────────────────────────────────────── */
+
+  /* Buttons — solid pill primary, soft grey secondary */
+  --btn-primary-bg:           #111113;
+  --btn-primary-text:         #ffffff;
+  --btn-primary-shadow:       none;
+  --btn-primary-shadow-hover: inset 0 0 0 999px rgba(255,255,255,0.12);
+  --btn-secondary-bg:           #f1f1f2;
+  --btn-secondary-text:         #111113;
+  --btn-secondary-shadow:       none;
+  --btn-secondary-shadow-hover: inset 0 0 0 999px rgba(17,17,19,0.04);
+  --btn-solid-bg:   #111113;
+  --btn-solid-text: #ffffff;
+
+  --chip-bg:            var(--layer-control);
+  --chip-bg-hover:      var(--layer-control-hover);
+  --chip-bg-selected:   var(--layer-control-on);   /* white vanished on white cards */
+  --chip-text:          var(--text-muted);
+  --chip-text-hover:    var(--text-secondary);
+  --chip-text-selected: var(--text-primary);
+
+  --card-bg:     #ffffff;
+  --card-border: transparent;
+  --card-shadow: none;
+
+  /* Frames are the soft grey cards; wells are their white insides */
+  --frame-bg:     var(--layer-tile);
+  --frame-shadow: none;
+  --well-bg:      var(--layer-tile);
+  --well-shadow:  none;
+
+  --rail-bg:     #fafafa;   /* a step between page and tile, as #050505 is in dark */
+  --rail-border: transparent;
+
+  --nav-bg:     rgba(255, 255, 255, 0.8);
+  --nav-shadow: none;
+
+  --input-bg:           var(--layer-control);   /* a field shows on a white card */
+  --input-text:         var(--text-primary);
+  --input-shadow:       none;
+  --input-shadow-focus: none;
+
+  --bubble-user-bg:   #f1f1f2;
+  --bubble-user-text: var(--text-primary);
+
+  --popover-bg:     #ffffff;
+  --popover-shadow: none;
+
+  --toast-bg:     #ffffff;
+  --toast-shadow: none;
+  --toast-progress: #18181b;
+
+  --skeleton-bg:        var(--fill-default);
+  --skeleton-highlight: rgba(255, 255, 255, 0.8);
+  --shimmer-base:       var(--text-muted);
+  --shimmer-highlight:  var(--text-primary);
+
+  --orb-1: var(--paper-800);
+  --orb-2: var(--paper-600);
+  --orb-3: var(--paper-400);
+  --orb-4: var(--paper-500);
+
+  /* Drawn over photos, video and the orb. Not tied to the page theme:
+     white on an image stays white in light mode too. */
+  --on-media:       var(--white);   /* lines, labels and icons over media */
+  --media-shade:    var(--black);   /* scrims, shadows and label ink on media */
+  --orb-shade:      var(--black);   /* dark core at the edge of orb gradients */
+  --orb-face:       var(--white);   /* avatar eyes, mouth and sheen */
+  --text-on-status: var(--white);   /* icons on solid success / danger fills */
+
+  /* "Get Pro" / "Upgrade" button: solid black pill with a white spark */
+  --btn-pro-bg:       #000000;
+  --btn-pro-bg-hover: #27272a;
+  --btn-pro-edge:     transparent;
+  --btn-pro-text:     #ffffff;
+  --btn-pro-spark:    #ffffff;
+
+  --plan-card-bg:              #ffffff;
+  --plan-card-border:          transparent;
+  /* One tint per plan: monochrome steps, no colour */
+  --plan-tint-free:     #9a9a9a;
+  --plan-tint-yearly:   #5f5f66;
+  --plan-tint-lifetime: #d97706;   /* amber: the Lifetime card's gradient and seat ladder */
+
+  --meter-track: rgba(17, 17, 19, 0.07);
+  --meter-fill:  var(--accent);
+  --slider-fill: var(--paper-600);
+  --slider-puck: var(--text-primary);   /* ink: a white puck vanished on white */
+
+  --toggle-track:    rgba(17, 17, 19, 0.14);
+  --toggle-track-on: var(--accent);
+  --toggle-thumb:    #ffffff;
+
+  --scrollbar-thumb: #d4d4d8;
+}

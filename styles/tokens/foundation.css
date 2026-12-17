@@ -1,0 +1,112 @@
+/* ============================================================
+   FOUNDATION — theme-agnostic scales.
+   Type, radius, spacing, sizes, z-index and motion defaults.
+   Identical in dark and light mode.
+   ============================================================ */
+
+:root {
+  /* ── FONT FAMILIES (loaded with next/font in app/layout.tsx) ── */
+  --font-sans:  var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:  var(--font-geist-mono), "Geist Mono", "SF Mono", "Fira Code", monospace;
+
+  /* ── TYPE SCALE ──
+     3xs–5xs: micro (badges, file-type initials, mini previews)
+     2xs–sm : dense UI (labels, chips, meta)
+     base–lg: body copy, buttons, inputs
+     xl–8xl : headings and display */
+  --text-5xs:   8px;
+  --text-4xs:   9px;
+  --text-3xs:  10px;
+  --text-2xs:  11px;
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-md:   15px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  20px;
+  --text-3xl:  24px;
+  --text-4xl:  30px;
+  --text-5xl:  38px;
+  --text-6xl:  48px;
+  --text-7xl:  64px;
+  --text-8xl:  80px;
+
+  /* ── WEIGHTS ── */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ── LINE HEIGHTS ── */
+  --leading-none:    1;
+  --leading-tight:   1.1;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* ── LETTER SPACING ── */
+  --tracking-tighter: -0.04em;  /* display */
+  --tracking-tight:   -0.02em;  /* headings */
+  --tracking-normal:  -0.01em;  /* body */
+  --tracking-wide:     0.04em;  /* small caps labels */
+  --tracking-widest:   0.12em;  /* eyebrows */
+
+  /* ── RADIUS — raw scale ── */
+  --radius-2xs:  2px;
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-3xl:  20px;
+  --radius-4xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── RADIUS — semantic. Change these to restyle every component. ── */
+  --radius-control: var(--radius-xl);    /* small buttons, menu items, tabs */
+  --radius-button:  var(--radius-full);  /* primary + secondary buttons */
+  --radius-chip:    var(--radius-full);  /* chips, segmented controls, badges */
+  --radius-input:   var(--radius-3xl);   /* prompt + text inputs */
+  --radius-card:    var(--radius-3xl);   /* cards, tool calls, toasts (layer 2) */
+  --radius-bubble:  var(--radius-3xl);   /* chat bubbles */
+  --radius-popover: var(--radius-2xl);   /* tooltips, hover cards */
+  --radius-frame:   28px;                /* outer showcase frames */
+  --radius-rail:    28px;                /* side rails of the tool layout */
+  --radius-thumb:      3px;           /* mini page thumbnails, detection boxes, page tags */
+  --radius-thumb-ring: 5px;           /* selection ring around a thumbnail */
+  --radius-segment:    5px;           /* timeline bars */
+  --radius-caret:      1px;           /* blinking text cursors */
+  --radius-avatar:     38%;           /* squircle agent avatar */
+
+  /* ── SPACING — 4px grid. Tailwind's p-1 = 4px, p-2 = 8px, … ── */
+  --space-unit: 4px;
+
+  /* ── CONTROL + ICON SIZES ── */
+  --size-control-sm: 28px;
+  --size-control:    36px;
+  --size-control-lg: 44px;
+  --size-icon-sm:    14px;
+  --size-icon:       16px;
+  --size-icon-lg:    20px;
+
+  /* ── Z-INDEX ── */
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-toast:    500;
+  --z-tooltip:  600;
+
+  /* ── MOTION (CSS) ──
+     The same values as motionSpec in lib/motion.tsx (one system, no
+     presets). Rules: docs/design-system.md. Never ease-in on UI. */
+  --motion-ease-out:    cubic-bezier(0.23, 1, 0.32, 1);   /* enter, exit, default */
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* moving on screen */
+  --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* drawers, sheets */
+  --motion-duration-fast:   150ms;  /* press feedback, exits */
+  --motion-duration-base:   200ms;  /* tooltips, dropdowns, most UI */
+  --motion-duration-slow:   250ms;  /* the UI ceiling */
+  --motion-duration-slower: 400ms;  /* modals, drawers, sheets, toasts only */
+}

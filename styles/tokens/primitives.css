@@ -1,0 +1,110 @@
+/* ============================================================
+   PRIMITIVES — the raw palette.
+   Theme-agnostic. Components NEVER reference these directly;
+   they are consumed only by theme-dark.css / theme-light.css.
+   ============================================================ */
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Graphite — dark UI neutrals (cool, slightly blue) */
+  --graphite-0:   #070709;
+  --graphite-50:  #0a0a0d;
+  --graphite-100: #0e0f12;
+  --graphite-150: #111216;
+  --graphite-200: #15171c;
+  --graphite-250: #1b1c21;
+  --graphite-300: #202228;
+  --graphite-350: #24262c;
+  --graphite-400: #2b2d34;
+  --graphite-500: #3a3d46;
+  --graphite-600: #5a5e69;
+  --graphite-700: #8d9099;
+  --graphite-800: #c4c6cc;
+  --graphite-900: #e8e9ec;
+
+  /* Ink — neutral dark UI greys (no blue cast) */
+  --ink-0:   #030303;
+  --ink-50:  #060606;
+  --ink-100: #0d0d0d;
+  --ink-150: #121212;
+  --ink-200: #171717;
+  --ink-250: #1e1e1e;
+  --ink-300: #262626;
+  --ink-900: #f5f5f5;
+
+  /* Neutral — the Squint greys (no blue cast) */
+  --neutral-300: #2e2e2e;
+  --neutral-500: #5c5c5c;
+  --neutral-700: #8f8f8f;
+  --neutral-800: #c7c7c7;
+
+  /* Paper — light UI neutrals */
+  --paper-0:   #ffffff;
+  --paper-50:  #fafafa;
+  --paper-100: #f4f4f4;
+  --paper-150: #eeeeee;
+  --paper-200: #e7e7e7;
+  --paper-250: #e1e4e9;
+  --paper-300: #d6d9df;
+  --paper-400: #c2c6ce;
+  --paper-500: #9a9fa9;
+  --paper-600: #6c717c;
+  --paper-700: #4a4e58;
+  --paper-800: #2b2e35;
+  --paper-900: #131519;
+
+  /* Iris — brand accent */
+  --iris-300: #b9adff;
+  --iris-400: #9e8cff;
+  --iris-500: #7b61ff;
+  --iris-600: #6247f5;
+  --iris-700: #4a30d6;
+
+  /* Peach / copper */
+  --peach-300: #f7c4aa;
+  --peach-500: #f2a27c;
+  --peach-600: #d67d54;
+  --peach-700: #b0603b;
+
+  /* Teal */
+  --teal-700: #0d5c50;
+  --teal-600: #12a88f;
+  --teal-500: #3aedc9;
+  --teal-400: #5ef2d4;
+
+  /* Blue — primary CTA + info */
+  --navy-900: #111162;
+  --blue-700: #18479e;
+  --blue-600: #1f6fd6;
+  --blue-500: #0aaaef;
+  --blue-400: #02c4ff;
+  --blue-300: #5fa8ff;
+  --blue-200: #9cd8ff;
+
+  /* Indigo / violet — Pro, AI glow */
+  --indigo-700: #3529c0;
+  --indigo-500: #5b5bf6;
+  --indigo-400: #8c9ee8;
+  --violet-600: #7c3aed;
+  --cyan-500:   #06b6d4;
+  --orchid-300: #f0abfc;
+
+  /* Green — success */
+  --green-700: #15803d;
+  --green-500: #22c55e;
+  --green-400: #6fe050;
+
+  /* Red — danger */
+  --red-600: #dc2626;
+  --red-500: #ef4444;
+  --red-300: #ff8282;
+
+  /* Amber — warning */
+  --amber-700: #b45309;
+  --amber-500: #fbbf24;
+
+  /* Pink — misc accent */
+  --pink-500: #ff5fa8;
+}

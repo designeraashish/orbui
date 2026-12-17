@@ -1,0 +1,44 @@
+"use client";
+
+import { motion } from "motion/react";
+import type { CSSProperties } from "react";
+import { useMotion } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+
+export type TextShimmerProps = {
+  children: string;
+  /** Seconds for one sweep. */
+  duration?: number;
+  /** Width of the highlight, in px per character. */
+  spread?: number;
+  className?: string;
+};
+
+export function TextShimmer({ children, duration = 1.8, spread = 2, className }: TextShimmerProps) {
+  const m = useMotion();
+
+  if (m.reduce) {
+    return <span className={cn("text-fg-muted", className)}>{children}</span>;
+  }
+
+  return (
+    <motion.span
+      className={cn(
+        "inline-block bg-[length:250%_100%,auto] bg-clip-text text-transparent [background-repeat:no-repeat,padding-box]",
+        className,
+      )}
+      style={
+        {
+          "--spread": `${children.length * spread}px`,
+          backgroundImage:
+            "linear-gradient(90deg, transparent calc(50% - var(--spread)), var(--shimmer-highlight) 50%, transparent calc(50% + var(--spread))), linear-gradient(var(--shimmer-base), var(--shimmer-base))",
+        } as CSSProperties
+      }
+      initial={{ backgroundPosition: "100% center" }}
+      animate={{ backgroundPosition: "0% center" }}
+      transition={{ duration: duration * m.scale, ease: "linear", repeat: Infinity }}
+    >
+      {children}
+    </motion.span>
+  );
+}
