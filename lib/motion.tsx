@@ -1,5 +1,6 @@
 "use client";
 
+import { staggerRows } from "@/lib/stagger";
 import { useReducedMotion, useTransform, useVelocity, type MotionValue, type Transition } from "motion/react";
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 
@@ -22,6 +23,7 @@ export type MotionSpec = {
   distance: { sm: number; md: number; lg: number };
   blur: number;
   scaleFrom: number;
+  overlay: { distance: number; blur: number; in: number; out: number };
   pressScale: number;
   stagger: number;
   loop: number;
@@ -58,8 +60,13 @@ export const motionSpec: MotionSpec = {
   distance: { sm: 4, md: 8, lg: 12 },
   /** Blur in px while a crossfade is in flight. Subtle; never a resting state. */
   blur: 2,
-  /** Never scale from 0. */
+  /** Never scale from 0. Modals and anything entering on its own. */
   scaleFrom: 0.95,
+  /**
+   * Every modal, popup and dropdown: fades in sharpening from a blur while moving `distance` px, and leaves the
+   * same way, quicker; its rows then load one by one (src/lib/stagger.ts). Seconds for in / out. The blur is only ever in motion, never at rest.
+   */
+  overlay: { distance: 20, blur: 8, in: 0.3, out: 0.2 },
   /** Pressed scale for anything pressable. */
   pressScale: 0.97,
   /** Seconds between staggered items (30–80ms; total under ~300ms). */
@@ -76,6 +83,7 @@ export const motionSpec: MotionSpec = {
    */
   tempo: 0.7,
 };
+export type MenuFrom = `${"top" | "bottom"} ${"left" | "right" | "center"}`;
 export type SpringRole = keyof MotionSpec["spring"];
 export type DurationRole = keyof MotionSpec["duration"];
 export type EaseRole = keyof MotionSpec["ease"];
@@ -109,6 +117,21 @@ export function useMotion() {
     });
 
     // Reduced motion keeps the fade and drops movement, so the presets work without a MotionConfig
+    /** The one overlay motion: opacity, a blur that clears, and 10px of travel ("up" rises into place). */
+    const overlay = (dir: "up" | "down") => {
+      const o = p.overlay;
+      const off = dir === "up" ? o.distance : -o.distance;
+      if (reduce) return fadeOnly();
+      return {
+        initial: { opacity: 0, y: off, filter: `blur(${o.blur}px)` },
+        animate: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
+        // Clicks go straight through a closing panel
+        exit: { opacity: 0, y: off, filter: `blur(${o.blur}px)`, pointerEvents: "none" as const, transition: tween(o.out) },
+        transition: tween(o.in),
+        // Its rows then load one by one, moving the same way the panel does
+        ref: staggerRows(dir === "up" ? 8 : -8, 0.06 * scale, 0.3 * scale),
+      };
+    };
     const fadeOnly = () => ({
       initial: { opacity: 0 },
       animate: { opacity: 1 },
@@ -171,6 +194,28 @@ export function useMotion() {
               exit: { opacity: 0, y: -p.distance.md, filter: blur(), transition: tween("fast") },
               transition: tween("base"),
             },
+      /**
+       * Every modal, dialog and popup: spread the three parts onto the layer (a ModalLayer, direct child of
+       * AnimatePresence), its backdrop and its panel. The panel fades in from a blur, rising 10px, and leaves
+       * sinking 10px. No dimmed background: the backdrop stays only as an invisible click-to-close area.
+       * Reduced motion: fades only.
+       */
+      modal: () => ({
+        layer: { initial: { opacity: 1 }, exit: { opacity: 1, transition: { duration: p.overlay.out * scale } } },
+        backdrop: { style: { background: "transparent" } },
+        panel: overlay("up"),
+      }),
+      /**
+       * Dropdowns, menus and popovers. `from` is the corner of the panel that touches its trigger, e.g.
+       * "top right" for a menu under a right-aligned button, "bottom left" for one that opens upwards.
+       * It moves 10px away from its trigger as it appears and back toward it as it leaves.
+       */
+      menu: (from: MenuFrom = "top center") => ({
+        ...overlay(from.startsWith("bottom") ? "up" : "down"),
+        style: { transformOrigin: from },
+      }),
+      /** The search palette: drops in from above like a menu under the header. */
+      palette: () => overlay("down"),
       /** Height auto expand / collapse. Reduced motion: the height jumps and the content fades. */
       collapse: () =>
         reduce

@@ -313,6 +313,13 @@ body {
   font-feature-settings: "cv11" on, "ss01" on;
 }
 
+/* On laptops the Studio is the whole screen; phones keep the footer under it */
+@media (width >= 64rem) {
+  body:has(#studio) > footer {
+    display: none;
+  }
+}
+
 :root.theme-transition,
 :focus-visible:not(.outline-none, .outline-hidden) {
   outline: 2px solid var(--border-focus);
@@ -323,3 +330,8 @@ body {
   background: var(--accent-glow);
   color: var(--text-primary);
 }
+
+/* The page itself keeps the system's scrollbar: styling that one makes Chrome reserve a strip for it, and
+   full-width sections would stop short of the right edge */
+:root { scrollbar-color: var(--scrollbar-thumb) transparent; }
+:not(:root)

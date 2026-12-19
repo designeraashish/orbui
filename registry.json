@@ -54,106 +54,6 @@
       ]
     },
     {
-      "name": "thinking",
-      "type": "registry:component",
-      "title": "Thinking",
-      "description": "A live reasoning trace: the current step, a running timer, then it folds into “Thought for Ns”.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/thinking.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "tool-call",
-      "type": "registry:component",
-      "title": "Tool Call",
-      "description": "Shows an agent's function call moving from queued to running to done or failed.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/tool-call.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "prompt-input",
-      "type": "registry:component",
-      "title": "Prompt Input",
-      "description": "An auto-growing chat input whose send button turns into a stop button.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/prompt-input.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "agent-steps",
-      "type": "registry:component",
-      "title": "Agent Steps",
-      "description": "A plan checklist where the connecting line fills as an agent completes each step.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/agent-steps.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "voice-orb",
       "type": "registry:component",
       "title": "Voice Orb",
@@ -178,156 +78,6 @@
         },
         {
           "path": "lib/webgl.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "typing-indicator",
-      "type": "registry:component",
-      "title": "Typing Indicator",
-      "description": "Three dots bouncing in a staggered wave.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/typing-indicator.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "citation",
-      "type": "registry:component",
-      "title": "Citation",
-      "description": "An inline source chip that opens a preview card on hover or focus.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/citation.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "suggestion-chips",
-      "type": "registry:component",
-      "title": "Suggestion Chips",
-      "description": "Starter prompts that cascade in and lift on hover.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/suggestion-chips.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "chat-message",
-      "type": "registry:component",
-      "title": "Chat Message",
-      "description": "User and assistant messages that arrive from their own side, with the reply streaming in word by word.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/chat-message.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "message-actions",
-      "type": "registry:component",
-      "title": "Message Actions",
-      "description": "Copy, regenerate and feedback buttons with small rewards.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/message-actions.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "attachment-chip",
-      "type": "registry:component",
-      "title": "Attachment Chip",
-      "description": "A file chip with an upload ring that resolves into a check.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/attachment-chip.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
           "type": "registry:lib"
         }
       ]
@@ -358,10 +108,10 @@
       ]
     },
     {
-      "name": "context-meter",
+      "name": "orb-particles",
       "type": "registry:component",
-      "title": "Context Meter",
-      "description": "A ring showing how much of the model's context window is used.",
+      "title": "Particle Sphere",
+      "description": "A slowly turning sphere of thousands of points that the voice pushes outward.",
       "dependencies": [
         "motion",
         "clsx",
@@ -369,7 +119,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/context-meter.tsx",
+          "path": "components/orbui/orb-particles.tsx",
           "type": "registry:component"
         },
         {
@@ -378,15 +128,19 @@
         },
         {
           "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/webgl.ts",
           "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "response-skeleton",
+      "name": "orb-blob",
       "type": "registry:component",
-      "title": "Response Skeleton",
-      "description": "Placeholder lines that cascade in and shimmer while a reply loads.",
+      "title": "Liquid Blob",
+      "description": "A raymarched blob of dark liquid metal that wobbles with the voice and splits into orbiting lobes while thinking.",
       "dependencies": [
         "motion",
         "clsx",
@@ -394,7 +148,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/response-skeleton.tsx",
+          "path": "components/orbui/orb-blob.tsx",
           "type": "registry:component"
         },
         {
@@ -404,30 +158,9 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "code-block",
-      "type": "registry:component",
-      "title": "Code Block",
-      "description": "An AI-response code block that streams in line by line and folds long snippets.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "components/orbui/code-block.tsx",
-          "type": "registry:component"
         },
         {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
+          "path": "lib/webgl.ts",
           "type": "registry:lib"
         }
       ]
@@ -462,10 +195,10 @@
       ]
     },
     {
-      "name": "image-bloom",
+      "name": "orb-glass",
       "type": "registry:component",
-      "title": "Ink Bloom",
-      "description": "The image spreads outward from a few seed points, like ink blooming in water.",
+      "title": "Glass Orb",
+      "description": "A dark glass sphere with silky smoke churning inside that swirls faster and glows brighter with the voice.",
       "dependencies": [
         "motion",
         "clsx",
@@ -473,7 +206,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/image-bloom.tsx",
+          "path": "components/orbui/orb-glass.tsx",
           "type": "registry:component"
         },
         {
@@ -491,6 +224,35 @@
       ]
     },
     {
+      "name": "agent-state-orb",
+      "type": "registry:component",
+      "title": "Agent State Orb",
+      "description": "One dotted indicator for every agent action: its dots morph into a new formation when the action changes.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/agent-state-orb.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/dots.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "status-pill",
       "type": "registry:component",
       "title": "Status Pill",
@@ -503,6 +265,464 @@
       "files": [
         {
           "path": "components/orbui/status-pill.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thinking-sphere",
+      "type": "registry:component",
+      "title": "Thinking Sphere",
+      "description": "A slowly turning sphere of dots with a band of light rolling across it.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/thinking-sphere.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/dots.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "attention-background",
+      "type": "registry:component",
+      "title": "Attention Background",
+      "description": "A field of cells that lights up where attention falls. Send a prompt and the activity spreads out from your prompt box.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/attention-background.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "diffusion-background",
+      "type": "registry:component",
+      "title": "Diffusion Background",
+      "description": "A pixel landscape that breaks into coarse noise while your AI thinks and settles into a picture as it creates.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/diffusion-background.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-background",
+      "type": "registry:component",
+      "title": "Context Background",
+      "description": "Dotted paths carry information up into your prompt box while it thinks, and the answer back out when it speaks.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/context-background.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "arrow-field-background",
+      "type": "registry:component",
+      "title": "Arrow Field Background",
+      "description": "Streams of small pixel arrows climb either side of your headline over a deep blue glow.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/arrow-field-background.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-background",
+      "type": "registry:component",
+      "title": "Liquid Glass Background",
+      "description": "Liquid chrome behind a row of thick glass tiles, with its light spilling up behind your headline.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/liquid-glass-background.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dot-agent",
+      "type": "registry:component",
+      "title": "Dot Agent",
+      "description": "Thousands of WebGL dots that become a different shape for everything your agent does, and then the picture it makes.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/dot-agent.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/webgl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "face-slices",
+      "type": "registry:component",
+      "title": "Face Slices",
+      "description": "A head cut into 46 layers: the lips move with the voice, the layers turn while it thinks, and they stack up as it creates.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/face-slices.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "two-eyes",
+      "type": "registry:component",
+      "title": "Two Eyes",
+      "description": "A glossy little robot face that watches your cursor, widens to listen, squints to think and smiles at its work.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/two-eyes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fur-ball",
+      "type": "registry:component",
+      "title": "Fur Ball",
+      "description": "A ball of 26,000 soft hairs that stands up to listen, swirls to think and takes on the colours of your picture.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/fur-ball.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "jellyfish",
+      "type": "registry:component",
+      "title": "Jellyfish",
+      "description": "A jellyfish drawn in fine lines that drifts when idle, opens to listen and pulses with every word.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/jellyfish.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thought-morph",
+      "type": "registry:component",
+      "title": "Thought Morph",
+      "description": "One cloud of dots that flows between agent states: sphere, radar, helix, route and page.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/thought-morph.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/dots.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "building-cube",
+      "type": "registry:component",
+      "title": "Building Cube",
+      "description": "A dotted cube that assembles layer by layer while it turns, then rebuilds.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/building-cube.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/dots.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "answer-card",
+      "type": "registry:component",
+      "title": "Answer Card",
+      "description": "The parts every answer card is made of: a surface that folds to one line, bars that turn into values, and the small controls. Make your own with it.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/answer-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "question-card",
+      "type": "registry:component",
+      "title": "Question Card",
+      "description": "Your agent asks one thing and the person answers with one press, a number key, or their own words.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/question-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "compare-card",
+      "type": "registry:component",
+      "title": "Compare Card",
+      "description": "Options side by side with the agent’s pick lit. Say what matters most and the light moves to the option that wins it.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/compare-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "booking-card",
+      "type": "registry:component",
+      "title": "Booking Card",
+      "description": "Your days with the meetings already on them. Slide the block along and it only stops where you’re free.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/booking-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "email-card",
+      "type": "registry:component",
+      "title": "Email Card",
+      "description": "An email your agent wrote. Type straight into it or have it rewritten, and take it back for a few seconds after sending.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/email-card.tsx",
           "type": "registry:component"
         },
         {

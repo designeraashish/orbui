@@ -1,57 +1,50 @@
 # OrbUI free components
 
-20 animated React components for AI interfaces: chat, agent steps, streaming text, thinking states and voice orbs. They are the free part of [OrbUI](https://orbui.dev), where you can see each one moving.
+25 animated React components for AI interfaces: orbs, agent faces, agent states, AI backgrounds and answer cards, plus the small parts they import. They are the free part of [OrbUI](https://orbui.dev), where you can see each one moving.
 
 Built with React, Tailwind CSS v4 and [Motion](https://motion.dev). MIT licensed.
 
 ## Components
 
-**Text**
-
-- [Streaming Text](https://orbui.dev/components/streaming-text): Tokens fade in from a soft blur as an LLM response streams in.
-- [Text Shimmer](https://orbui.dev/components/text-shimmer): A highlight sweeps across a label to show work in progress.
-- [Typing Indicator](https://orbui.dev/components/typing-indicator): Three dots bouncing in a staggered wave.
-- [Citation](https://orbui.dev/components/citation): An inline source chip that opens a preview card on hover or focus.
-- [Code Block](https://orbui.dev/components/code-block): An AI-response code block that streams in line by line and folds long snippets.
-
-**Reasoning**
-
-- [Thinking](https://orbui.dev/components/thinking): A live reasoning trace: the current step, a running timer, then it folds into “Thought for Ns”.
-- [Response Skeleton](https://orbui.dev/components/response-skeleton): Placeholder lines that cascade in and shimmer while a reply loads.
-
-**Agents**
-
-- [Tool Call](https://orbui.dev/components/tool-call): Shows an agent's function call moving from queued to running to done or failed.
-- [Agent Steps](https://orbui.dev/components/agent-steps): A plan checklist where the connecting line fills as an agent completes each step.
-
-**Input**
-
-- [Prompt Input](https://orbui.dev/components/prompt-input): An auto-growing chat input whose send button turns into a stop button.
-- [Suggestion Chips](https://orbui.dev/components/suggestion-chips): Starter prompts that cascade in and lift on hover.
-- [Attachment Chip](https://orbui.dev/components/attachment-chip): A file chip with an upload ring that resolves into a check.
-
 **Orbs**
 
 - [Voice Orb](https://orbui.dev/components/voice-orb): An animated gradient orb for voice agents that reacts to state and audio level.
+- [Particle Sphere](https://orbui.dev/components/orb-particles): A slowly turning sphere of thousands of points that the voice pushes outward.
+- [Liquid Blob](https://orbui.dev/components/orb-blob): A raymarched blob of dark liquid metal that wobbles with the voice and splits into orbiting lobes while thinking.
 - [Halo Rings](https://orbui.dev/components/orb-halo): Thin rings of light ripple out from a dark core like sound waves, and drift inward while it listens.
-
-**Chat**
-
-- [Chat Message](https://orbui.dev/components/chat-message): User and assistant messages that arrive from their own side, with the reply streaming in word by word.
-
-**Feedback**
-
-- [Message Actions](https://orbui.dev/components/message-actions): Copy, regenerate and feedback buttons with small rewards.
-- [Animated Number](https://orbui.dev/components/animated-number): Digits roll into place like an odometer when the value changes.
-- [Context Meter](https://orbui.dev/components/context-meter): A ring showing how much of the model's context window is used.
-
-**Image Generation**
-
-- [Ink Bloom](https://orbui.dev/components/image-bloom): The image spreads outward from a few seed points, like ink blooming in water.
+- [Glass Orb](https://orbui.dev/components/orb-glass): A dark glass sphere with silky smoke churning inside that swirls faster and glows brighter with the voice.
 
 **Agent States**
 
+- [Agent State Orb](https://orbui.dev/components/agent-state-orb): One dotted indicator for every agent action: its dots morph into a new formation when the action changes.
 - [Status Pill](https://orbui.dev/components/status-pill): Pairs any agent-state loader with a shimmering label and rolling dots.
+- [Thinking Sphere](https://orbui.dev/components/thinking-sphere): A slowly turning sphere of dots with a band of light rolling across it.
+- [Thought Morph](https://orbui.dev/components/thought-morph): One cloud of dots that flows between agent states: sphere, radar, helix, route and page.
+- [Building Cube](https://orbui.dev/components/building-cube): A dotted cube that assembles layer by layer while it turns, then rebuilds.
+
+**AI Backgrounds**
+
+- [Attention Background](https://orbui.dev/components/attention-background): A field of cells that lights up where attention falls. Send a prompt and the activity spreads out from your prompt box.
+- [Diffusion Background](https://orbui.dev/components/diffusion-background): A pixel landscape that breaks into coarse noise while your AI thinks and settles into a picture as it creates.
+- [Context Background](https://orbui.dev/components/context-background): Dotted paths carry information up into your prompt box while it thinks, and the answer back out when it speaks.
+- [Arrow Field Background](https://orbui.dev/components/arrow-field-background): Streams of small pixel arrows climb either side of your headline over a deep blue glow.
+- [Liquid Glass Background](https://orbui.dev/components/liquid-glass-background): Liquid chrome behind a row of thick glass tiles, with its light spilling up behind your headline.
+
+**Agent Faces**
+
+- [Dot Agent](https://orbui.dev/components/dot-agent): Thousands of WebGL dots that become a different shape for everything your agent does, and then the picture it makes.
+- [Face Slices](https://orbui.dev/components/face-slices): A head cut into 46 layers: the lips move with the voice, the layers turn while it thinks, and they stack up as it creates.
+- [Two Eyes](https://orbui.dev/components/two-eyes): A glossy little robot face that watches your cursor, widens to listen, squints to think and smiles at its work.
+- [Fur Ball](https://orbui.dev/components/fur-ball): A ball of 26,000 soft hairs that stands up to listen, swirls to think and takes on the colours of your picture.
+- [Jellyfish](https://orbui.dev/components/jellyfish): A jellyfish drawn in fine lines that drifts when idle, opens to listen and pulses with every word.
+
+**Answer Cards**
+
+- [Answer Card](https://orbui.dev/components/answer-card): The parts every answer card is made of: a surface that folds to one line, bars that turn into values, and the small controls. Make your own with it.
+- [Question Card](https://orbui.dev/components/question-card): Your agent asks one thing and the person answers with one press, a number key, or their own words.
+- [Compare Card](https://orbui.dev/components/compare-card): Options side by side with the agent’s pick lit. Say what matters most and the light moves to the option that wins it.
+- [Booking Card](https://orbui.dev/components/booking-card): Your days with the meetings already on them. Slide the block along and it only stops where you’re free.
+- [Email Card](https://orbui.dev/components/email-card): An email your agent wrote. Type straight into it or have it rewritten, and take it back for a few seconds after sending.
 
 ## Set up
 
@@ -79,7 +72,7 @@ import { VoiceOrb } from "@/components/orbui/voice-orb";
 
 ## More components
 
-OrbUI has 180 components. The other 160 come with [OrbUI Pro](https://orbui.dev/pricing) and are not in this repository.
+OrbUI has 273 components. The other 248 come with [OrbUI Pro](https://orbui.dev/pricing) and are not in this repository.
 
 ## License
 
