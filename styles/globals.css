@@ -170,6 +170,8 @@
   --radius-popover: var(--radius-popover);
   --radius-frame: var(--radius-frame);
   --radius-rail: var(--radius-rail);
+  --radius-item: var(--radius-item);
+  --radius-mark: var(--radius-mark);
   --radius-thumb: var(--radius-thumb);
   --radius-thumb-ring: var(--radius-thumb-ring);
   --radius-segment: var(--radius-segment);
@@ -214,12 +216,41 @@
    makes every spring lag a frame behind. Use transition-move for CSS-only
    transform hovers and presses. */
 @utility transition-ui {
-  transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity;
-  transition-duration: var(--motion-duration-base);
+  transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity, scale;
+  /* Colours at base speed; the press (scale) answers faster */
+  transition-duration:
+    var(--motion-duration-base), var(--motion-duration-base), var(--motion-duration-base),
+    var(--motion-duration-base), var(--motion-duration-base), var(--motion-duration-base), var(--motion-duration-fast);
   transition-timing-function: var(--motion-ease-out);
 }
 
+/* Press feedback for a plain <button>, the CSS twin of `whileTap={m.press}`: dips on pointer-down.
+   Uses the independent `scale` property, so it never fights a transform. Pair with transition-ui. */
+@utility press {
+  &:active:not(:disabled) {
+    scale: var(--motion-press-scale);
+  }
+}
+
+/* Wide rows press less, so a whole list row doesn't visibly shrink */
+@utility press-row {
+  &:active:not(:disabled) {
+    scale: var(--motion-press-row);
+  }
+}
+
 /* Transforms in plain CSS (hover nudges, press scale): short, strong ease-out, no overshoot */
+/* Scroll edges: a scroll area's content fades out at its edges (16px top, 20px bottom), the same depth in every block */
+@utility scroll-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+}
+@utility scroll-fade-top {
+  mask-image: linear-gradient(to bottom, transparent, #000 16px);
+}
+@utility scroll-fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+}
+
 @utility transition-move {
   transition-property: transform, translate, scale, rotate;
   transition-duration: var(--motion-duration-base);
@@ -266,7 +297,9 @@
   background: var(--input-bg);
   color: var(--input-text);
   box-shadow: var(--input-shadow);
+  /* Focus: one layer step brighter (flat, no ring), plus the skin's focus shadow if it has one */
   &:focus-within {
+    background: var(--input-bg-focus, var(--input-bg));
     box-shadow: var(--input-shadow-focus);
   }
 }

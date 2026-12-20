@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
 import { useMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { useShader } from "@/lib/webgl";
+import { ORB_COLOR, orbColors, useShader, type OrbColors } from "@/lib/webgl";
 
 export type VoiceOrbState = "idle" | "listening" | "thinking" | "searching" | "creating" | "speaking";
 
@@ -23,6 +23,11 @@ export type VoiceOrbProps = {
   level?: number;
   /** Diameter in px, or any CSS length such as "100%". */
   size?: number | string;
+  /**
+   * Four colors: a deep base, then three bright hues the orb runs through. Pass a set for each
+   * theme ({ light, dark }) to tune it for light surfaces. Leave it out for the built-in palette.
+   */
+  colors?: OrbColors;
   className?: string;
 };
 
@@ -42,6 +47,9 @@ const BUILD = 4.6;
 /** The frame shown under reduced motion. */
 const STILL = { flow: 7, clock: 2, rings: 0.3, spin: 1, build: 0.3 };
 
+/** The built-in palette: a deep base, then three bright hues. */
+const COLORS: OrbColors = { dark: ["#04121f", "#19e3b1", "#3a7bff", "#c64bff"], light: ["#0b1530", "#0aa884", "#2756e6", "#9a2fe0"] };
+
 /* A dark liquid-metal sphere: a warped noise field on the surface,
    silver reflections along its ridges, a fresnel rim and one soft
    key light. Colors come from the --orb-* tokens. Each state reads
@@ -52,6 +60,13 @@ const STILL = { flow: 7, clock: 2, rings: 0.3, spin: 1, build: 0.3 };
    (creating) and wide wavefronts travelling out (speaking). */
 const FRAGMENT = `
 precision highp float;
+${ORB_COLOR}
+// The orb's colors for this pixel, set at the top of main()
+vec3 cDark;
+vec3 cMid;
+vec3 cLight;
+vec3 cInk;
+uniform float uTime;
 varying vec2 vUv;
 uniform float uFlow;
 uniform float uClock;
@@ -67,9 +82,6 @@ uniform float uOut;
 uniform float uSpin;
 uniform float uBuild;
 uniform vec2 uResolution;
-uniform vec3 uDark;
-uniform vec3 uMid;
-uniform vec3 uLight;
 
 const float TAU = 6.2831853;
 
@@ -99,6 +111,13 @@ float fbm(vec3 p) {
 }
 
 void main() {
+  // Hue runs around the sphere and out from its middle, and drifts slowly
+  vec2 hp = (gl_FragCoord.xy * 2.0 - uResolution) / min(uResolution.x, uResolution.y);
+  float ht = atan(hp.y, hp.x) / 6.2831853 + length(hp) * 0.5 + uTime * 0.02;
+  cDark = uC0;
+  cMid = orbHue(ht);
+  cLight = mix(orbHue(ht + 0.33), vec3(1.0), 0.3);
+  cInk = orbHue(ht + 0.15);
   vec2 p = vUv * 2.0 - 1.0;
   float r = length(p);
   // Two device pixels of edge softening at any size
@@ -150,15 +169,28 @@ void main() {
   float fresnel = pow(1.0 - n.z, 3.0);
 
   // Mostly glossy black, lifted toward graphite where it faces the light
-  vec3 col = mix(uDark * 0.45, uMid, smoothstep(0.3, 1.0, diffuse) * (0.25 + 0.3 * field));
-  col = mix(col, uLight, clamp(ribbon * (0.55 + uLevel * 0.45) * (0.4 + 0.6 * diffuse), 0.0, 1.0));
-  col += uLight * (fresnel * 0.35 + key * 0.55);
+  // A dark tinted body; the ribbons glow in hues that follow the field, and the rim shifts
+  // hue like a thin film as it turns away. Light adds up and is tone mapped.
+  // Inside the glass: a warped cloud of coloured light, thickest toward the middle of the ball,
+  // with brighter folds where the field gathers. The voice lifts the whole cloud.
+  float cloud = smoothstep(0.2, 0.85, field);
+  vec3 inner = orbHue(field * 1.6 + warp.x * 0.7 + uTime * 0.03) * (0.18 + 0.9 * cloud);
+  inner += orbHue(field * 1.6 + 0.45 + warp.y * 0.6 + uTime * 0.03) * pow(cloud, 3.0) * 0.9;
+  inner *= (0.45 + 0.7 * n.z) * (0.75 + 0.6 * uLevel);
+  // The ribbons are the state, and burn brighter than the cloud
+  vec3 glow = inner;
+  glow += orbHue(field * 1.8 + n.y * 0.35 + uTime * 0.03 + 0.2) * clamp(ribbon * (0.55 + uLevel * 0.45), 0.0, 1.6) * (0.6 + 0.8 * diffuse) * 2.0;
+  // The glass
+  glow = orbVivid(glow, 1.3);
+  glow += orbGloss(p, sqrt(max(0.0, 1.0 - r * r)), 2.0 / uResolution.x, uTime);
+  vec3 lit = orbTone(glow * 0.95);
+  vec3 col = cDark * 0.5 * (1.0 - lit) + lit;
 
   gl_FragColor = vec4(col * alpha, alpha);
 }
 `;
 
-export function VoiceOrb({ state = "idle", level, size = 120, className }: VoiceOrbProps) {
+export function VoiceOrb({ state = "idle", level, size = 120, colors, className }: VoiceOrbProps) {
   const m = useMotion();
   const reduce = m.reduce;
   const rawLevel = useMotionValue(0);
@@ -186,7 +218,7 @@ export function VoiceOrb({ state = "idle", level, size = 120, className }: Voice
   const { ref, ready, invalidate } = useShader({
     fragment: FRAGMENT,
     transparent: true,
-    colors: { uDark: "--orb-1", uMid: "--orb-2", uLight: "--orb-3" },
+    colors: orbColors(colors, COLORS),
     uniforms: ({ delta }) => {
       const s = sim.current;
       const idle = Number(state === "idle");

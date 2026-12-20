@@ -9,10 +9,10 @@ Built with React, Tailwind CSS v4 and [Motion](https://motion.dev). MIT licensed
 **Orbs**
 
 - [Voice Orb](https://orbui.dev/components/voice-orb): An animated gradient orb for voice agents that reacts to state and audio level.
-- [Particle Sphere](https://orbui.dev/components/orb-particles): A slowly turning sphere of thousands of points that the voice pushes outward.
-- [Liquid Blob](https://orbui.dev/components/orb-blob): A raymarched blob of dark liquid metal that wobbles with the voice and splits into orbiting lobes while thinking.
-- [Halo Rings](https://orbui.dev/components/orb-halo): Thin rings of light ripple out from a dark core like sound waves, and drift inward while it listens.
-- [Glass Orb](https://orbui.dev/components/orb-glass): A dark glass sphere with silky smoke churning inside that swirls faster and glows brighter with the voice.
+- [Bubble Orb](https://orbui.dev/components/orb-bubble): A soap bubble whose film swirls through the palette, racing to listen, turning to think and rippling with the voice.
+- [Nebula Orb](https://orbui.dev/components/orb-nebula): A dark sphere with bright filaments curling inside it that wind tighter while it thinks and thicken with the voice.
+- [Coil Orb](https://orbui.dev/components/orb-coil): A spiral of dots tilted in space, beads at its edge and specks at its heart, streaming out with the voice and in to listen, winding tighter to think.
+- [Dither Orb](https://orbui.dev/components/orb-dither): A lit sphere printed in four colours with an ordered dither, whose lamp comes forward to listen and whose clouds bank into spirals to think.
 
 **Agent States**
 
@@ -33,8 +33,8 @@ Built with React, Tailwind CSS v4 and [Motion](https://motion.dev). MIT licensed
 **Agent Faces**
 
 - [Dot Agent](https://orbui.dev/components/dot-agent): Thousands of WebGL dots that become a different shape for everything your agent does, and then the picture it makes.
-- [Face Slices](https://orbui.dev/components/face-slices): A head cut into 46 layers: the lips move with the voice, the layers turn while it thinks, and they stack up as it creates.
-- [Two Eyes](https://orbui.dev/components/two-eyes): A glossy little robot face that watches your cursor, widens to listen, squints to think and smiles at its work.
+- [Face Slices](https://orbui.dev/components/face-slices): A soft character cut into pastel slices that twist to think, slide one out to scan and fan apart to create.
+- [Two Eyes](https://orbui.dev/components/two-eyes): A black lacquer pebble with glowing eyes and a colour rim light that change with what it is doing.
 - [Fur Ball](https://orbui.dev/components/fur-ball): A ball of 26,000 soft hairs that stands up to listen, swirls to think and takes on the colours of your picture.
 - [Jellyfish](https://orbui.dev/components/jellyfish): A jellyfish drawn in fine lines that drifts when idle, opens to listen and pulses with every word.
 
@@ -72,7 +72,7 @@ import { VoiceOrb } from "@/components/orbui/voice-orb";
 
 ## More components
 
-OrbUI has 273 components. The other 248 come with [OrbUI Pro](https://orbui.dev/pricing) and are not in this repository.
+OrbUI has 293 components. The other 268 come with [OrbUI Pro](https://orbui.dev/pricing) and are not in this repository.
 
 ## License
 

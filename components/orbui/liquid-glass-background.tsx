@@ -16,9 +16,12 @@ const PASSES: StagePass[] = [
     frag: `
 // One sheet of liquid at p, both 0 to 1: rgb is its light, a is whether there is liquid
 vec4 liquid(vec2 p) {
-  float t = uT * 0.16, lift = smoothstep(0.04, 0.80, p.x);
+  // Thinking stirs the liquid faster
+  float t = uT * (0.16 + 0.34 * uK), lift = smoothstep(0.04, 0.80, p.x);
   float y = p.y + 0.055 * sin(p.x * 6.0 + t * 2.0) + 0.030 * sin(p.x * 15.0 - t * 3.1) + 0.16 * (noise(vec3(p.x * 4.0, p.y * 1.6, t * 1.6)) - 0.5);
   y += uLevel * 0.16 * sin(p.x * 13.0 + uV * 2.4) + (uK + uC) * 0.035 * sin(p.x * 18.0 - uT * 3.0);
+  // Creating: the liquid fills up over a few seconds and stays high
+  y -= uC * 0.20 * smoothstep(0.0, 5.0, uB);
   float mx = uMouse.x * min(uRes.x, uRes.y) / uRes.x * 0.5 + 0.5;
   y -= 0.16 * uHover * exp(-pow((p.x - mx) * 7.0, 2.0));
   // The lines lie wide apart on the left and close up as the sheet climbs
@@ -79,6 +82,9 @@ void main() {
   c *= 1.0 - 0.35 * side * step(0.0, f);
   c += 0.10 * a * side * step(f, 0.0);
   c = mix(c, vec3(uLight), smoothstep(0.5 - w * 1.2, 0.5 - w * 0.2, abs(f)) * 0.8);
+  // Thinking: a light passes from tile to tile, left to right
+  float pass = exp(-pow(((i + 0.5) / n - fract(uT * 0.32) * 1.3 + 0.15) * 4.0, 2.0));
+  c = mix(c, vec3(1.0), 0.32 * uK * pass * a);
   o = vec4((clamp(c, 0.0, 1.0) + grain()) * a, a);
 }
 `,

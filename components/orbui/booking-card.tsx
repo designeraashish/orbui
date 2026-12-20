@@ -106,7 +106,7 @@ export function BookingCard({ status = "ready", days, suggested, length = 45, fr
               aria-label={none ? `${d.full}, no free time` : d.full}
               disabled={!ready || none}
               onClick={() => setHeld({ day: d.id, start: nearest(free[d.id], slot.start) })}
-              className={cn("transition-ui min-w-0 rounded-control py-2 text-center", on && ready ? "bg-chip-hover text-fg" : "text-fg-tertiary enabled:hover:bg-fill enabled:hover:text-fg", none && ready && "line-through opacity-40")}
+              className={cn("press transition-ui min-w-0 rounded-control py-2 text-center", on && ready ? "bg-chip-hover text-fg" : "text-fg-tertiary enabled:hover:bg-fill enabled:hover:text-fg", none && ready && "line-through opacity-40")}
             >
               <AnswerSlot ready={ready} index={i + 1} bar="50%" className="justify-items-center">
                 <span className="block text-xs">{d.weekday}</span>
@@ -129,7 +129,7 @@ export function BookingCard({ status = "ready", days, suggested, length = 45, fr
         {day.busy.map(([a, b], i) => (
           <motion.span
             key={`${day.id}-${a}`}
-            className="absolute inset-y-1 grid place-items-center overflow-hidden rounded-md bg-fill-strong text-2xs text-fg-tertiary"
+            className="absolute inset-y-1 grid place-items-center overflow-hidden rounded-item bg-fill-strong text-2xs text-fg-tertiary"
             style={{ left: `calc(${at(a)} + 2px)`, width: `calc(${((b - a) / span) * 100}% - 4px)` }}
             initial={{ opacity: 0 }}
             animate={{ opacity: ready ? 1 : 0 }}
@@ -153,7 +153,7 @@ export function BookingCard({ status = "ready", days, suggested, length = 45, fr
           animate={{ x: `${((slot.start - from) / length) * 100}%`, opacity: ready ? 1 : 0 }}
           transition={m.reduce ? { duration: 0 } : m.spring("micro")}
         >
-          <span className="flex h-full items-center justify-center gap-[3px] rounded-md bg-btn-solid text-btn-solid-fg">
+          <span className="flex h-full items-center justify-center gap-[3px] rounded-item bg-btn-solid text-btn-solid-fg">
             <span className="h-3.5 w-[1.5px] rounded-full bg-current opacity-40" />
             <span className="h-3.5 w-[1.5px] rounded-full bg-current opacity-40" />
           </span>

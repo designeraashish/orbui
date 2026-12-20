@@ -111,6 +111,7 @@ export function useDotCanvas(
       }
     };
 
+    let frames = 0;
     const frame = (now: number) => {
       if (((canvas as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1) !== zoom) resize();
       // rAF timestamps can trail the performance.now() used for the first frame; never step time backwards
@@ -120,6 +121,8 @@ export function useDotCanvas(
       if (!reduce) time += delta;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
+      // Colours can change without any event (a token set on a parent, like the Studio's Compare), so look again a few times a second
+      if (++frames % 20 === 0) ink = null;
       ink ??= readInk(canvas, inkToken);
       live.current.draw({ ctx, time, delta, size, ink });
       raf = visible && pageReady && !reduce && !document.hidden ? requestAnimationFrame(frame) : 0;

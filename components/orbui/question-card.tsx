@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnswerCard, AnswerCheck, AnswerHead, AnswerIcon, AnswerSlot, useAnswer, type AnswerProps } from "@/components/orbui/answer-card";
 import { useMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { icons } from "@/lib/icons";
 
 export type QuestionOption = { id: string; label: string; hint?: string };
 /** `id` is the option's, or "other" when the person typed their own. */
@@ -92,7 +93,7 @@ export function QuestionCard({ status = "ready", question, options, other = true
               disabled={!ready}
               aria-pressed={on}
               onClick={() => pick(o)}
-              whileTap={m.press}
+              whileTap={!ready ? undefined : m.press}
               transition={m.spring("micro")}
               className={cn(row, "min-h-13 py-2", on ? "bg-btn-solid text-btn-solid-fg" : "text-fg enabled:hover:bg-fill", lit && !on && "opacity-40")}
             >
@@ -110,7 +111,7 @@ export function QuestionCard({ status = "ready", question, options, other = true
         {other &&
           (typing ? (
             <form
-              className={cn(row, "min-h-11 grid-cols-[1.25rem_minmax(0,1fr)_auto] bg-fill pr-1.5")}
+              className={cn(row, "min-h-11 grid-cols-[1.25rem_minmax(0,1fr)_auto] bg-fill pr-1.5 focus-within:bg-fill-strong")}
               onSubmit={(e) => {
                 e.preventDefault();
                 if (text.trim()) setAnswer({ id: "other", label: text.trim() });
@@ -126,8 +127,8 @@ export function QuestionCard({ status = "ready", question, options, other = true
                 placeholder="Type your answer"
                 className="min-w-0 bg-transparent text-fg outline-none placeholder:text-fg-tertiary"
               />
-              <button type="submit" aria-label="Send answer" disabled={!text.trim()} className="transition-ui grid size-8 place-items-center rounded-full bg-btn-solid text-btn-solid-fg disabled:bg-fill-strong disabled:text-fg-tertiary">
-                <AnswerIcon d="M8 13V3M3.5 7.5L8 3l4.5 4.5" className="size-icon-sm" />
+              <button type="submit" aria-label="Send answer" disabled={!text.trim()} className="transition-ui grid size-8 place-items-center rounded-full bg-btn-solid text-btn-solid-fg disabled:pointer-events-none disabled:opacity-(--disabled-opacity)">
+                <AnswerIcon d={icons.arrowUp} className="size-icon-sm" />
               </button>
             </form>
           ) : (

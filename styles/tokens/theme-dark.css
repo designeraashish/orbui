@@ -132,6 +132,7 @@
   --input-text:         var(--text-primary);
   --input-shadow:       none;
   --input-shadow-focus: none;
+  --input-bg-focus:     var(--layer-control-hover);   /* a focused field steps up one layer */
 
   --bubble-user-bg:   var(--layer-control);
   --bubble-user-text: var(--text-primary);

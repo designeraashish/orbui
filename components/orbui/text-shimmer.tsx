@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 
 export type TextShimmerProps = {
   children: string;
-  /** Seconds for one sweep. */
+  /** Seconds for one sweep. Defaults to the shared shimmer loop, so every shimmer sweeps together. */
   duration?: number;
   /** Width of the highlight, in px per character. */
   spread?: number;
   className?: string;
 };
 
-export function TextShimmer({ children, duration = 1.8, spread = 2, className }: TextShimmerProps) {
+export function TextShimmer({ children, duration, spread = 2, className }: TextShimmerProps) {
   const m = useMotion();
 
   if (m.reduce) {
@@ -36,7 +36,7 @@ export function TextShimmer({ children, duration = 1.8, spread = 2, className }:
       }
       initial={{ backgroundPosition: "100% center" }}
       animate={{ backgroundPosition: "0% center" }}
-      transition={{ duration: duration * m.scale, ease: "linear", repeat: Infinity }}
+      transition={m.loop("shimmer", duration === undefined ? {} : { duration: duration * m.scale })}
     >
       {children}
     </motion.span>
