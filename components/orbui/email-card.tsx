@@ -109,9 +109,9 @@ export function EmailCard({ status = "ready", to, subject, versions, undo = 4, a
           type="button"
           disabled={!ready || !written || (!sending && !body.trim())}
           onClick={() => setSending((s) => !s)}
-          whileTap={m.press}
+          whileTap={(!ready || !written || (!sending && !body.trim())) ? undefined : m.press}
           transition={m.spring("micro")}
-          className={cn("transition-ui relative h-9 w-20 shrink-0 overflow-hidden rounded-button text-sm font-medium disabled:opacity-40", sending ? "bg-chip text-fg" : "btn-primary")}
+          className={cn("transition-ui relative h-9 w-20 shrink-0 overflow-hidden rounded-button text-sm font-medium disabled:pointer-events-none disabled:opacity-(--disabled-opacity)", sending ? "bg-chip text-fg" : "btn-primary")}
         >
           {sending && <motion.span aria-hidden className="absolute inset-0 origin-left bg-fill-strong" initial={{ scaleX: 1 }} animate={{ scaleX: 0 }} transition={{ duration: undo, ease: "linear" }} />}
           <AnimatePresence mode="popLayout" initial={false}>

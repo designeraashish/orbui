@@ -6,7 +6,6 @@
  */
 
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
-const STEP = 0.04; // seconds between rows
 const MAX = 10; // rows after this arrive with the tenth
 const done = new WeakSet<HTMLElement>();
 const shown = new WeakSet<HTMLElement>(); // rows already brought in
@@ -33,9 +32,10 @@ function rows(el: HTMLElement, panelH: number, depth: number, out: HTMLElement[]
 
 /**
  * Ref for an overlay panel: staggers its rows in once, the first time it mounts.
- * `travel` is the rows' own move in px (positive rises, negative drops); `delay` waits for the panel to start.
+ * `travel` is the rows' own move in px (positive rises, negative drops); `delay` waits for the panel to start;
+ * `step` is the gap between rows (40ms). All in seconds.
  */
-export function staggerRows(travel: number, delay: number, seconds: number) {
+export function staggerRows(travel: number, delay: number, seconds: number, step = 0.04) {
   return (panel: HTMLDivElement | null) => {
     if (!panel || done.has(panel)) return;
     done.add(panel);
@@ -58,7 +58,7 @@ export function staggerRows(travel: number, delay: number, seconds: number) {
             { opacity: 0, transform: `translateY(${travel}px)`, filter: "blur(4px)" },
             { opacity: 1, transform: "none", filter: "blur(0px)" },
           ],
-          { duration: seconds * 1000, delay: (Math.max(0, delay - late) + Math.min(i, MAX) * STEP) * 1000, easing: EASE, fill: "backwards" },
+          { duration: seconds * 1000, delay: (Math.max(0, delay - late) + Math.min(i, MAX) * step) * 1000, easing: EASE, fill: "backwards" },
         );
         i++;
       }

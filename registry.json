@@ -25,6 +25,10 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -49,6 +53,10 @@
         },
         {
           "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
           "type": "registry:lib"
         }
       ]
@@ -79,6 +87,10 @@
         {
           "path": "lib/webgl.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -104,14 +116,18 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "orb-particles",
+      "name": "orb-bubble",
       "type": "registry:component",
-      "title": "Particle Sphere",
-      "description": "A slowly turning sphere of thousands of points that the voice pushes outward.",
+      "title": "Bubble Orb",
+      "description": "A soap bubble whose film swirls through the palette, racing to listen, turning to think and rippling with the voice.",
       "dependencies": [
         "motion",
         "clsx",
@@ -119,7 +135,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/orb-particles.tsx",
+          "path": "components/orbui/orb-bubble.tsx",
           "type": "registry:component"
         },
         {
@@ -133,14 +149,18 @@
         {
           "path": "lib/webgl.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "orb-blob",
+      "name": "orb-nebula",
       "type": "registry:component",
-      "title": "Liquid Blob",
-      "description": "A raymarched blob of dark liquid metal that wobbles with the voice and splits into orbiting lobes while thinking.",
+      "title": "Nebula Orb",
+      "description": "A dark sphere with bright filaments curling inside it that wind tighter while it thinks and thicken with the voice.",
       "dependencies": [
         "motion",
         "clsx",
@@ -148,7 +168,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/orb-blob.tsx",
+          "path": "components/orbui/orb-nebula.tsx",
           "type": "registry:component"
         },
         {
@@ -162,14 +182,18 @@
         {
           "path": "lib/webgl.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "orb-halo",
+      "name": "orb-coil",
       "type": "registry:component",
-      "title": "Halo Rings",
-      "description": "Thin rings of light ripple out from a dark core like sound waves, and drift inward while it listens.",
+      "title": "Coil Orb",
+      "description": "A spiral of dots tilted in space, beads at its edge and specks at its heart, streaming out with the voice and in to listen, winding tighter to think.",
       "dependencies": [
         "motion",
         "clsx",
@@ -177,7 +201,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/orb-halo.tsx",
+          "path": "components/orbui/orb-coil.tsx",
           "type": "registry:component"
         },
         {
@@ -191,14 +215,18 @@
         {
           "path": "lib/webgl.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
     {
-      "name": "orb-glass",
+      "name": "orb-dither",
       "type": "registry:component",
-      "title": "Glass Orb",
-      "description": "A dark glass sphere with silky smoke churning inside that swirls faster and glows brighter with the voice.",
+      "title": "Dither Orb",
+      "description": "A lit sphere printed in four colours with an ordered dither, whose lamp comes forward to listen and whose clouds bank into spirals to think.",
       "dependencies": [
         "motion",
         "clsx",
@@ -206,7 +234,7 @@
       ],
       "files": [
         {
-          "path": "components/orbui/orb-glass.tsx",
+          "path": "components/orbui/orb-dither.tsx",
           "type": "registry:component"
         },
         {
@@ -219,6 +247,10 @@
         },
         {
           "path": "lib/webgl.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
           "type": "registry:lib"
         }
       ]
@@ -249,6 +281,10 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -273,6 +309,10 @@
         },
         {
           "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
           "type": "registry:lib"
         }
       ]
@@ -453,6 +493,10 @@
         {
           "path": "lib/webgl.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -460,7 +504,7 @@
       "name": "face-slices",
       "type": "registry:component",
       "title": "Face Slices",
-      "description": "A head cut into 46 layers: the lips move with the voice, the layers turn while it thinks, and they stack up as it creates.",
+      "description": "A soft character cut into pastel slices that twist to think, slide one out to scan and fan apart to create.",
       "dependencies": [
         "motion",
         "clsx",
@@ -476,6 +520,10 @@
           "type": "registry:lib"
         },
         {
+          "path": "lib/agent-character.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "lib/agent-stage.ts",
           "type": "registry:lib"
         }
@@ -485,7 +533,7 @@
       "name": "two-eyes",
       "type": "registry:component",
       "title": "Two Eyes",
-      "description": "A glossy little robot face that watches your cursor, widens to listen, squints to think and smiles at its work.",
+      "description": "A black lacquer pebble with glowing eyes and a colour rim light that change with what it is doing.",
       "dependencies": [
         "motion",
         "clsx",
@@ -498,6 +546,10 @@
         },
         {
           "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/agent-character.ts",
           "type": "registry:lib"
         },
         {
@@ -582,6 +634,10 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -632,6 +688,14 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/icons.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -656,6 +720,14 @@
         },
         {
           "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/icons.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
           "type": "registry:lib"
         }
       ]
@@ -682,6 +754,10 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -707,6 +783,10 @@
         {
           "path": "lib/motion.tsx",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -731,6 +811,10 @@
         },
         {
           "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
           "type": "registry:lib"
         }
       ]

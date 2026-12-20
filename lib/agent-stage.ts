@@ -21,6 +21,7 @@ import { useMotion } from "@/lib/motion";
 
    Uniforms every pass can read:
      uI uL uK uC uS   weights: idle, listening, thinking, creating, speaking
+     uR               0–1, how much the thinking weight is searching (eases in and out)
      uT               seconds, running faster while the agent works
      uV               a phase that runs on with the voice
      uB               seconds since "creating" last began
@@ -103,7 +104,7 @@ precision highp int;
 #define PI 3.14159265
 #define TAU 6.2831853
 uniform float uT, uV, uB, uLevel, uLight, uHover, uPic;
-uniform float uI, uL, uK, uC, uS;
+uniform float uI, uL, uK, uC, uS, uR;
 uniform vec2 uRes, uFit, uMouse;
 uniform float uDpr;
 uniform vec4 uBox;
@@ -151,7 +152,8 @@ const vec3 SUN = vec3(-0.46, 0.70, 0.55);
 `;
 
 const GRAIN = `// How far a pixel is from the marked element, in CSS pixels
-float fromBox(vec2 px) { vec2 d = abs(px - uBox.xy) - uBox.zw; return (length(max(d, 0.0)) + min(max(d.x, d.y), 0.0)) / uDpr; }
+// With no box on screen, distances start 40px out, so ripples still spread from the centre but nothing is cut out
+float fromBox(vec2 px) { if (uBox.z <= 0.0) return length(px - uBox.xy) / uDpr + 40.0; vec2 d = abs(px - uBox.xy) - uBox.zw; return (length(max(d, 0.0)) + min(max(d.x, d.y), 0.0)) / uDpr; }
 
 // A grain too fine to see that stops soft gradients from banding
 float grain() { return (h21(gl_FragCoord.xy + fract(uT) * 61.0) - 0.5) / 128.0; }
@@ -299,7 +301,11 @@ export function useAgentStage({ passes, state = "idle", level, image, interactiv
       const box = [0.5, 0.5, 0, 0];
       const findBox = () => {
         const el = host.querySelector("[data-origin]");
-        if (!el?.getClientRects().length) return;
+        // No box on screen: keep the last centre but give it no size, so nothing is cut out of the picture
+        if (!el?.getClientRects().length) {
+          box[2] = box[3] = 0;
+          return;
+        }
         const a = host.getBoundingClientRect();
         const b = el.getBoundingClientRect();
         box[0] = (b.left + b.width / 2 - a.left) / a.width;
@@ -394,6 +400,7 @@ export function useAgentStage({ passes, state = "idle", level, image, interactiv
           gl.uniform1f(at("uK"), weight[2]);
           gl.uniform1f(at("uC"), weight[3]);
           gl.uniform1f(at("uS"), weight[4]);
+          gl.uniform1f(at("uR"), hurry);
           gl.uniform2f(at("uRes"), w, h);
           gl.uniform1f(at("uDpr"), dpr);
           gl.uniform4f(at("uBox"), box[0] * w, box[1] * h, box[2] * w, box[3] * h);
