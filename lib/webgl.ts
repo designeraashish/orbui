@@ -28,6 +28,66 @@ void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }
 
 export type UniformValue = number | readonly number[];
 
+/** A CSS color or token, or one for each theme. */
+export type ThemeColor = string | { light: string; dark: string };
+
+/** Four colors (a deep base, then three bright hues), or a set for each theme. */
+export type OrbColors = readonly string[] | { light: readonly string[]; dark: readonly string[] };
+
+/**
+ * The uniforms an orb's palette needs: uC0 (the deep base) to uC3. Pass the result as
+ * useShader's colors, and put ORB_COLOR in the fragment shader.
+ */
+export function orbColors(given: OrbColors | undefined, fallback: OrbColors): Record<string, ThemeColor> {
+  const set = given ?? fallback;
+  const dark = "dark" in set ? set.dark : set;
+  const light = "light" in set ? set.light : set;
+  return Object.fromEntries([0, 1, 2, 3].map((i) => [`uC${i}`, { dark: dark[i] ?? dark[dark.length - 1], light: light[i] ?? light[light.length - 1] }]));
+}
+
+/* GLSL for orb palettes. orbHue(t) loops through the three bright colors once per unit of t,
+   so hue can run around a sphere or along a line with no seam. orbRamp(t) climbs from the base
+   through the three colors, for shading by brightness. orbTone maps added light into 0 to 1,
+   so bright spots burn toward white instead of clipping flat. */
+export const ORB_COLOR = `
+uniform vec3 uC0;
+uniform vec3 uC1;
+uniform vec3 uC2;
+uniform vec3 uC3;
+vec3 orbHue(float t) {
+  t = fract(t) * 3.0;
+  float f = fract(t);
+  f = f * f * (3.0 - 2.0 * f);
+  if (t < 1.0) return mix(uC1, uC2, f);
+  if (t < 2.0) return mix(uC2, uC3, f);
+  return mix(uC3, uC1, f);
+}
+vec3 orbRamp(float t) {
+  t = clamp(t, 0.0, 1.0) * 3.0;
+  if (t < 1.0) return mix(uC0, uC1, t);
+  if (t < 2.0) return mix(uC1, uC2, t - 1.0);
+  return mix(uC2, uC3, t - 2.0);
+}
+vec3 orbTone(vec3 c) { return 1.0 - exp(-max(c, 0.0)); }
+// Richer colour: pushes light away from grey before it is tone mapped
+vec3 orbVivid(vec3 c, float s) { return max(mix(vec3(dot(c, vec3(0.333))), c, s), 0.0); }
+// Polished glass, added as light: a coloured fresnel rim, bounce light along the bottom, a thin
+// bright edge, a curved key highlight with a soft sheen round it, and a crescent along the top.
+// q is the point on the ball's face (1 at the rim), z its depth, edge one pixel in those units.
+vec3 orbGloss(vec2 q, float z, float edge, float t) {
+  float r = length(q);
+  float a = atan(q.y, q.x) / 6.2831853;
+  float fres = pow(1.0 - z, 3.0);
+  vec3 g = orbHue(a + 0.15 + t * 0.03) * fres * 0.9;
+  g += orbHue(0.6 + t * 0.02) * smoothstep(0.3, 1.0, -q.y) * fres * 1.2;
+  g += mix(orbHue(a + 0.3), vec3(1.0), 0.4) * exp(-abs(r - 0.975) / max(edge * 1.4, 0.004)) * 0.45;
+  float k = max(dot(vec3(q, z), normalize(vec3(-0.45, 0.6, 0.66))), 0.0);
+  g += vec3(pow(k, 60.0) * 1.6 + pow(k, 8.0) * 0.12);
+  g += vec3(smoothstep(0.84, 0.93, r) * smoothstep(0.985, 0.94, r) * smoothstep(0.1, 0.75, q.y - 0.3 * q.x) * 0.55);
+  return g;
+}
+`;
+
 export type ShaderFrame = {
   /** Seconds of drawn time. */
   time: number;
@@ -44,8 +104,11 @@ export type UseShaderOptions = {
   image?: string;
   /** Build a mipmapped texture so `texture2D(uImage, uv, bias)` gives smooth blur. */
   mipmaps?: boolean;
-  /** Theme colors as vec3 uniforms: { uInk: "--text-primary" }. Re-read when the theme flips. */
-  colors?: Record<string, string>;
+  /**
+   * Theme colors as vec3 uniforms: { uInk: "--text-primary" }, a hex, or a color per theme
+   * ({ light, dark }). Re-read when the theme flips.
+   */
+  colors?: Record<string, ThemeColor>;
   /** Uniform values for the next draw. Read refs here, not state. */
   uniforms?: (frame: ShaderFrame) => Record<string, UniformValue>;
   /** Keep drawing every frame while this returns true; otherwise draw on demand via `invalidate`. */
@@ -103,7 +166,7 @@ export function useShader<T extends HTMLElement = HTMLDivElement>(options: UseSh
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
-    const colors = JSON.parse(colorKey) as Record<string, string>;
+    const colors = JSON.parse(colorKey) as Record<string, ThemeColor>;
 
     const mount = () => {
       const canvas = document.createElement("canvas");
@@ -162,7 +225,12 @@ export function useShader<T extends HTMLElement = HTMLDivElement>(options: UseSh
         else if (v.length === 4) gl.uniform4f(loc, v[0], v[1], v[2], v[3]);
       };
 
-      const readColors = () => Object.entries(colors).forEach(([name, token]) => set(name, cssColor(token, host)));
+      const readColors = () => {
+        // Light theme when the theme's text is dark
+        const [r, g, b] = cssColor("--text-primary", host);
+        const light = r * 0.3 + g * 0.59 + b * 0.11 < 0.5;
+        Object.entries(colors).forEach(([name, token]) => set(name, cssColor(typeof token === "string" ? token : light ? token.light : token.dark, host)));
+      };
       readColors();
       const themeObserver = new MutationObserver(() => {
         readColors();
@@ -199,7 +267,10 @@ export function useShader<T extends HTMLElement = HTMLDivElement>(options: UseSh
         }
       };
 
+      let frames = 0;
       const draw = (now: number) => {
+        // Colours can change without any event (a token set on a parent, like the Studio's Compare), so look again a few times a second
+        if (frames++ % 20 === 0 && frames > 1) readColors();
         // Zoom changes don't resize the canvas in its own pixels, so the resize observer misses them
         if (cssZoom(host) !== zoom) resize();
         // Shaders run at the design system tempo, so orbs stay calm

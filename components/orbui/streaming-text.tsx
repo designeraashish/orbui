@@ -46,7 +46,7 @@ export function StreamingText({ text, streaming = false, by = "word", className 
           aria-hidden
           className="ml-0.5 inline-block h-[1.05em] w-0.5 translate-y-[0.18em] rounded-full bg-current"
           animate={{ opacity: [1, 0.15] }}
-          transition={{ duration: 0.5 * m.scale, repeat: Infinity, repeatType: "reverse" }}
+          transition={m.loop("blink")}
         />
       )}
     </span>

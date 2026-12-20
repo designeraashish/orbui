@@ -6,6 +6,7 @@ import { AgentStateOrb, type AgentAction } from "@/components/orbui/agent-state-
 import { TextShimmer } from "@/components/orbui/text-shimmer";
 import { useMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { icons } from "@/lib/icons";
 
 /* The base every answer card is built on: the surface that folds, the headline that says what the agent is
    doing, bars that turn into values, and the few controls the cards share. Use it to make your own. */
@@ -223,10 +224,10 @@ export function AnswerButton({
       aria-pressed={pressed}
       aria-label={label}
       onClick={onClick}
-      whileTap={m.press}
+      whileTap={disabled ? undefined : m.press}
       transition={m.spring("micro")}
       className={cn(
-        "transition-ui h-9 shrink-0 rounded-button px-3.5 text-sm disabled:opacity-40",
+        "transition-ui h-9 shrink-0 rounded-button px-3.5 text-sm disabled:pointer-events-none disabled:opacity-(--disabled-opacity)",
         primary ? "btn-primary px-4 font-medium" : pressed ? "bg-chip-hover text-fg" : quiet ? "text-fg-tertiary hover:bg-fill hover:text-fg" : "bg-chip text-fg hover:bg-chip-hover",
         className,
       )}
@@ -239,12 +240,12 @@ export function AnswerButton({
 export function AnswerCheck({ className, draw = false }: { className?: string; draw?: boolean }) {
   const m = useMotion();
   return (
-    <svg viewBox="0 0 16 16" className={cn("size-icon shrink-0", className)} aria-hidden>
+    <svg viewBox="0 0 24 24" className={cn("size-icon shrink-0", className)} aria-hidden>
       <motion.path
-        d="M3.5 8.5l3 3 6-7"
+        d={icons.check}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={draw && !m.reduce ? { pathLength: 0 } : false}
@@ -261,8 +262,8 @@ export const tone = (percent: number) => `color-mix(in oklab, var(--text-primary
 /** A 16px line icon from one path. */
 export function AnswerIcon({ d, className }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" className={cn("size-icon shrink-0", className)} aria-hidden>
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className={cn("size-icon shrink-0", className)} aria-hidden>
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -275,16 +276,16 @@ export function AnswerStepper({ value, min = 0, max = 99, label, disabled, onCha
       aria-label={`${name} ${label}`}
       disabled={disabled || value + by < min || value + by > max}
       onClick={() => onChange(value + by)}
-      className="transition-ui grid size-8 place-items-center rounded-full text-fg-tertiary enabled:hover:bg-fill-strong enabled:hover:text-fg disabled:opacity-30"
+      className="transition-ui grid size-8 place-items-center rounded-full text-fg-tertiary enabled:hover:bg-fill enabled:hover:text-fg disabled:pointer-events-none disabled:opacity-(--disabled-opacity)"
     >
       <AnswerIcon d={d} className="size-icon-sm" />
     </button>
   );
   return (
     <span className="flex shrink-0 items-center rounded-full bg-chip">
-      {step(-1, "M3.5 8h9", "Fewer")}
+      {step(-1, "M5.25 12h13.5", "Fewer")}
       <span className="min-w-5 text-center text-sm tabular-nums text-fg">{value}</span>
-      {step(1, "M8 3.5v9M3.5 8h9", "More")}
+      {step(1, icons.plus, "More")}
     </span>
   );
 }
@@ -333,7 +334,7 @@ export function AnswerSlider({
 
   return (
     <div
-      className={cn("transition-ui relative h-10 touch-none select-none px-2.5", disabled ? "pointer-events-none opacity-40" : "cursor-pointer")}
+      className={cn("transition-ui relative h-10 touch-none select-none px-2.5", disabled ? "pointer-events-none opacity-(--disabled-opacity)" : "cursor-pointer")}
       onPointerDown={(e) => {
         holdPointer(e);
         setHeld(true);

@@ -47,7 +47,7 @@ export function StatusPill({ icon, label, active = true, size = "md", className 
       <motion.span layout="position" aria-hidden className="relative inline-flex items-baseline whitespace-nowrap text-fg-tertiary">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span key={label} className="block" {...m.swap()}>
-            {active ? <TextShimmer duration={2.2}>{label}</TextShimmer> : label}
+            {active ? <TextShimmer>{label}</TextShimmer> : label}
           </motion.span>
         </AnimatePresence>
         {active && <Ellipsis />}
@@ -66,7 +66,7 @@ function Ellipsis() {
           key={i}
           className="text-fg-muted"
           animate={m.reduce ? { opacity: 0.6 } : { opacity: [0.15, 1, 1, 0.15] }}
-          transition={{ duration: 1.6 * m.scale, times: [0, 0.2, 0.75, 1], repeat: Infinity, delay: i * 0.18 * m.scale, ease: m.spec.ease.out }}
+          transition={m.loop("breathe", { times: [0, 0.2, 0.75, 1], delay: i * 0.18 * m.scale, ease: m.spec.ease.out })}
         >
           .
         </motion.span>

@@ -72,7 +72,7 @@ export function CompareCard({ status = "ready", items, rows, matters: first = ro
 
           <div className="relative grid items-stretch" style={cols}>
             {items.map((it, i) => (
-              <button key={it.id} style={{ gridColumn: i + 2 }} type="button" disabled={!ready} aria-pressed={i === at} title={it.name} onClick={() => overrule(i)} className="transition-ui min-w-0 rounded-control px-3 pb-2 pt-3 text-left">
+              <button key={it.id} style={{ gridColumn: i + 2 }} type="button" disabled={!ready} aria-pressed={i === at} title={it.name} onClick={() => overrule(i)} className="press-row transition-ui min-w-0 rounded-control px-3 pb-2 pt-3 text-left">
                 <AnswerSlot ready={ready} index={i + 1} bar="70%">
                   <span className={cn("transition-ui line-clamp-2 text-sm font-medium leading-snug [overflow-wrap:anywhere]", i === at ? "text-fg" : "text-fg-tertiary")}>{it.name}</span>
                 </AnswerSlot>
@@ -94,7 +94,7 @@ export function CompareCard({ status = "ready", items, rows, matters: first = ro
                     setLit(r.best);
                   }}
                   className={cn(
-                    "transition-ui col-span-full mr-auto flex h-8 min-w-0 max-w-full items-center rounded-control px-3 text-left text-xs @md:col-span-1 @md:mr-1 @md:h-10 @md:text-sm",
+                    "press transition-ui col-span-full mr-auto flex h-8 min-w-0 max-w-full items-center rounded-control px-3 text-left text-xs @md:col-span-1 @md:mr-1 @md:h-10 @md:text-sm",
                     on ? "font-medium text-fg" : "text-fg-tertiary enabled:hover:bg-fill enabled:hover:text-fg",
                   )}
                 >
