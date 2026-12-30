@@ -750,14 +750,6 @@
         {
           "path": "lib/utils.ts",
           "type": "registry:lib"
-        },
-        {
-          "path": "lib/motion.tsx",
-          "type": "registry:lib"
-        },
-        {
-          "path": "lib/stagger.ts",
-          "type": "registry:lib"
         }
       ]
     },
@@ -811,6 +803,39 @@
         },
         {
           "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/stagger.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "plan-card",
+      "type": "registry:component",
+      "title": "Plan Card",
+      "description": "A day your agent planned, yours to adjust. Swap a stop for its other idea or drop it, and every time after it moves.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/orbui/plan-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/icons.ts",
           "type": "registry:lib"
         },
         {

@@ -20,6 +20,9 @@
 @import "./tokens/theme-light.css";
 @import "./tokens/theme-dark.css";
 
+/* Always emit these: Turbopack's cached class scan missed them on the first build */
+@source inline("card-lit bg-lit-x bg-lit-y bg-lit-end");
+
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
@@ -37,6 +40,7 @@
      Over media use on-media / media-shade. */
   --color-on-media: var(--on-media);
   --color-media-shade: var(--media-shade);
+  --color-media-label: var(--surface-overlay); /* a label or control lying on a picture: solid, so it reads on any image */
 
   --color-surface-sunken: var(--surface-sunken);
   --color-surface-app: var(--surface-app);
@@ -55,6 +59,7 @@
   --color-fg-inverse: var(--text-inverse);
   --color-fg-on-accent: var(--text-on-accent);
   --color-fg-on-status: var(--text-on-status);
+  --color-fg-on-warning: var(--text-on-warning);
   --color-fg-brand: var(--text-brand);
   --color-fg-link: var(--text-link);
   --color-fg-success: var(--text-success);
@@ -88,6 +93,25 @@
   --color-warning-subtle: var(--warning-subtle);
   --color-pro: var(--pro);
 
+  /* Landing sections: docs/sections.md */
+  --color-ink: var(--section-ink);
+  --color-ink-hover: var(--section-ink-hover);
+  --color-soft: var(--section-soft);
+  --color-on-ink-soft: var(--section-on-ink-soft);
+  --color-sheet: var(--section-sheet);
+  --color-paper: var(--section-paper);
+  --color-tray: var(--section-tray);
+  --color-tray-hover: var(--section-tray-hover);
+  --color-rule: var(--section-rule);
+  --color-now: var(--section-now);
+  --color-now-hover: var(--section-now-hover);
+  --color-now-soft: var(--section-now-soft);
+  --color-on-now: var(--section-on-now);
+  --color-alert: var(--section-alert);
+  --color-agent: var(--section-agent);
+  --color-agent-deep: var(--section-agent-deep);
+  --color-agent-soft: var(--section-agent-soft);
+
   --color-chip: var(--chip-bg);
   --color-chip-hover: var(--chip-bg-hover);
   --color-chip-selected: var(--chip-bg-selected);
@@ -98,6 +122,9 @@
   --color-well: var(--well-bg);
   --color-btn-solid: var(--btn-solid-bg);
   --color-btn-solid-fg: var(--btn-solid-text);
+  /* The answer on a picture: the room, the seats, the days */
+  --color-lit-mark: var(--lit-mid);
+  --color-lit-mark-fg: var(--lit-mark-text);
   --color-input-fg: var(--input-text);
   --color-bubble-user: var(--bubble-user-bg);
   --color-bubble-user-fg: var(--bubble-user-text);
@@ -205,6 +232,11 @@
   --shadow-frame: var(--frame-shadow);
   --shadow-well: var(--well-shadow);
 
+  /* ── Section widths: @medium, @wide and @large, measured on the section and not the window ── */
+  --container-medium: 37.5rem;
+  --container-wide: 52.5rem;
+  --container-large: 75rem;
+
   /* ── Easing (one motion system: see docs/design-system.md) ── */
   --ease-out: var(--motion-ease-out);
   --ease-in-out: var(--motion-ease-in-out);
@@ -212,6 +244,126 @@
 }
 
 /* ── Component utilities — multi-part styles (flat: no gradients anywhere) ── */
+/* ── Landing sections ── docs/sections.md has the scale and the reasons. Text styles set size, line height and
+   tracking together, so none of the three is ever picked by hand. Line heights are multiples of 4. */
+@utility type-display {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  @container (width >= 52.5rem) {
+    font-size: 48px;
+    line-height: 52px;
+  }
+  @container (width >= 75rem) {
+    font-size: 72px;
+    line-height: 72px;
+  }
+}
+@utility type-title {
+  font-size: var(--type-title, 34px);
+  line-height: var(--type-title-line, 36px);
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  @container (width >= 52.5rem) {
+    font-size: var(--type-title, 40px);
+    line-height: var(--type-title-line, 44px);
+  }
+  @container (width >= 75rem) {
+    font-size: var(--type-title, 56px);
+    line-height: var(--type-title-line, 60px);
+  }
+}
+@utility type-figure {
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  @container (width >= 52.5rem) {
+    font-size: 56px;
+    line-height: 56px;
+  }
+  @container (width >= 75rem) {
+    font-size: 80px;
+    line-height: 80px;
+  }
+}
+@utility type-heading {
+  font-size: var(--type-heading, 28px);
+  line-height: var(--type-heading-line, 32px);
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+@utility type-lead {
+  font-size: var(--type-lead, 20px);
+  line-height: var(--type-lead-line, 28px);
+  letter-spacing: -0.02em;
+}
+@utility type-body {
+  font-size: var(--type-body, 17px);
+  line-height: var(--type-body-line, 24px);
+  letter-spacing: -0.01em;
+}
+@utility type-sub {
+  font-size: var(--type-sub, 15px);
+  line-height: var(--type-sub-line, 20px);
+  letter-spacing: 0;
+}
+@utility type-note {
+  font-size: var(--type-note, 13px);
+  line-height: var(--type-note-line, 16px);
+  letter-spacing: 0;
+}
+@utility ground-mist {
+  background-image: linear-gradient(var(--section-mist-from), var(--section-mist-to));
+}
+/* The margin of a section, on all four sides. `section-pad-panel` is the same margin inside an 8px frame of panels. */
+@utility section-pad {
+  padding: 24px;
+  @container (width >= 37.5rem) {
+    padding: 32px;
+  }
+  @container (width >= 52.5rem) {
+    padding: 48px;
+  }
+}
+@utility section-pad-panel {
+  padding: 16px;
+  @container (width >= 37.5rem) {
+    padding: 24px;
+  }
+  @container (width >= 52.5rem) {
+    padding: 40px;
+  }
+}
+/* One column on narrow sections, twelve from @wide. Children take the full width until told otherwise. */
+@utility section-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+  @container (width >= 52.5rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  :where(& > *) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+/* The same twelve columns for panels: 8px from the frame and 8px from each other. */
+@utility section-panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  @container (width >= 52.5rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  :where(& > *) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+
 /* No transform here: Motion owns transforms, and a CSS transition on them
    makes every spring lag a frame behind. Use transition-move for CSS-only
    transform hovers and presses. */
@@ -239,6 +391,47 @@
   }
 }
 
+/* The one way a choice shows it is chosen: tabs, options, chips, rows. Nothing travels between them. The fill of the
+   one you leave fades out in place, the one you pick fills in in place. Give the fill a colour with `before:bg-…`; the
+   state comes from aria-pressed, aria-checked, aria-selected or aria-current (or data-on where none of them fits).
+   Focus from the keyboard shows it at once. Its twin in React is `TabPill` (src/lib/motion.tsx), for marks that aren't
+   the option's own box, such as a ring around a picture. */
+@utility chosen-fill {
+  isolation: isolate;
+  :where(&) {
+    position: relative;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(var(--motion-chosen-from));
+    /* Leaving: only the fade, and it shrinks back once it can't be seen */
+    transition:
+      opacity var(--motion-duration-fast) var(--motion-ease-out),
+      transform 0s var(--motion-duration-fast);
+  }
+  &:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [data-on="true"])::before {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--motion-duration-base) var(--motion-ease-out),
+      transform var(--motion-duration-base) var(--motion-ease-out);
+  }
+  &:focus-visible::before {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transform: none;
+    }
+  }
+}
+
 /* Transforms in plain CSS (hover nudges, press scale): short, strong ease-out, no overshoot */
 /* Scroll edges: a scroll area's content fades out at its edges (16px top, 20px bottom), the same depth in every block */
 @utility scroll-fade-y {
@@ -255,6 +448,31 @@
   transition-property: transform, translate, scale, rotate;
   transition-duration: var(--motion-duration-base);
   transition-timing-function: var(--motion-ease-out);
+}
+
+/* What a field, chip or bubble is made of depends on what it lies on, so it always shows:
+     on the ground (a tile or a well) it takes the card fill, on a card it takes the control fill.
+   A class on the element still wins (utilities come later). Rules: docs/design-system.md, Colour and depth */
+@layer components {
+  :is(.surface-frame, .surface-well, .bg-well) {
+    --input-bg: var(--layer-card);
+    --input-bg-focus: var(--input-bg-focus-ground);
+    --chip-bg: var(--layer-card);
+    --btn-secondary-bg: var(--layer-card);
+    --bubble-user-bg: var(--layer-card);
+  }
+  :is(.bg-card, .card-lit, .surface-popover, .bg-surface-app, .bg-surface-panel, .bg-surface-overlay) {
+    --input-bg: var(--layer-control);
+    --input-bg-focus: var(--layer-control-hover);
+    --chip-bg: var(--layer-control);
+    --btn-secondary-bg: var(--layer-control);
+    --bubble-user-bg: var(--layer-control);
+  }
+  /* Chips and buttons inside a field */
+  .surface-input {
+    --chip-bg: var(--layer-control);
+    --btn-secondary-bg: var(--layer-control);
+  }
 }
 
 /* Cards: one flat fill */
@@ -323,6 +541,46 @@
   background: var(--toast-progress);
 }
 
+/* ── Answer card surface ──
+   Every answer card: near-black (white in the light theme), with light rising from its foot once the answer is
+   ready, and gone again when the card folds. AnswerCard puts it on, so no card can miss it. Other cards that ask
+   for a decision use `card-lit` with data-answer-ready on themselves. With the bg-lit-* fills, the only gradients
+   in the components; see "Answer cards" in docs/design-system.md. */
+@utility card-lit {
+  --card-bg: var(--lit-surface);
+  --text-tertiary: var(--lit-text-quiet);
+  --text-muted: var(--lit-text-quiet);
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: min(15rem, 100%);
+    pointer-events: none;
+    background:
+      radial-gradient(85% 45% at 50% 112%, var(--lit-glow-core), transparent 100%),
+      radial-gradient(130% 90% at 50% 116%, var(--lit-glow), var(--lit-glow-edge) 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--motion-duration-slow) var(--motion-ease-out);
+  }
+  &:is([data-answer-ready], :has([data-answer-ready])):not([data-folded], [data-glow="off"])::before {
+    opacity: 1;
+  }
+}
+/* Along a bar that lies down, and up a bar that stands */
+@utility bg-lit-x {
+  background-image: linear-gradient(90deg, var(--lit-from), var(--lit-mid) 48%, var(--lit-to));
+}
+@utility bg-lit-y {
+  background-image: linear-gradient(0deg, var(--lit-from), var(--lit-mid) 30%, var(--lit-to) 65%);
+}
+@utility bg-lit-end {
+  background-color: var(--lit-to);
+}
+
 /* "Get Pro" / "Upgrade" button: a solid, high-contrast pill (white on dark,
    black on light) led by a small spark. Hover dims it a step; press scales it to 0.97.
    Don't pair it with transition-ui: both set transition. */
@@ -353,6 +611,11 @@ body {
   }
 }
 
+/* A starter app on its own page has the whole window, with a bar of its own */
+body:has(#app-page) > :is(header, footer) {
+  display: none;
+}
+
 :root.theme-transition,
 :focus-visible:not(.outline-none, .outline-hidden) {
   outline: 2px solid var(--border-focus);
@@ -367,4 +630,3 @@ body {
 /* The page itself keeps the system's scrollbar: styling that one makes Chrome reserve a strip for it, and
    full-width sections would stop short of the right edge */
 :root { scrollbar-color: var(--scrollbar-thumb) transparent; }
-:not(:root)

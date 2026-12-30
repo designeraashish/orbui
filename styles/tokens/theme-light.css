@@ -45,7 +45,7 @@
   --text-primary:   #111113;
   --text-secondary: #3b3b40;
   --text-tertiary:  #5f5f66;
-  --text-muted:     #71717a; /* 4.8:1 on white; #7c7c84 fell just short of AA for body text */
+  --text-muted:     #6a6a73; /* 5.3:1 on white, 4.7:1 on grey cards; #71717a fell just short of AA there */
   --text-disabled:  #b4b4ba;
   --text-inverse:   #ffffff;
   --text-on-accent: #ffffff;
@@ -72,6 +72,20 @@
   --accent:         #18181b;
   --accent-subtle:  rgba(17, 17, 19, 0.06);
   --accent-glow:    rgba(17, 17, 19, 0.12);
+  /* Lit data (answer cards): the answer reads as light, from ember to its warmest end. Swap these for your brand */
+  --lit-surface:    #ffffff;
+  --lit-from:       #d92a0b;
+  --lit-mid:        #f0540f;
+  --lit-to:         #ff9a3d;
+  --lit-high:       #9c1a06;   /* litTone(): the strongest step and the weakest */
+  --lit-low:        var(--lit-to);
+  --lit-mark-text:  #111113;   /* On --lit-mid, in both themes */
+  --text-on-warning: #ffffff;   /* On the solid warning colour */
+  --lit-area:       rgba(255, 122, 47, 0.32);
+  --lit-glow-core:  rgba(255, 178, 102, 0.55);
+  --lit-glow:       rgba(255, 128, 66, 0.3);
+  --lit-glow-edge:  rgba(255, 96, 80, 0.08);
+  --lit-text-quiet: #5c5c63;
   --info:           var(--blue-600);
   --info-subtle:    rgba(31, 111, 214, 0.08);
   --success:        var(--green-500);
@@ -137,6 +151,7 @@
   --input-shadow:       none;
   --input-shadow-focus: none;
   --input-bg-focus:     var(--layer-control-hover);   /* a focused field steps up one layer */
+  --input-bg-focus-ground: var(--layer-card);   /* the same, for a field lying on the ground */
 
   --bubble-user-bg:   #f1f1f2;
   --bubble-user-text: var(--text-primary);
@@ -162,6 +177,7 @@
      white on an image stays white in light mode too. */
   --on-media:       var(--white);   /* lines, labels and icons over media */
   --media-shade:    var(--black);   /* scrims, shadows and label ink on media */
+  --modal-behind:   rgb(0 0 0 / 0.16);   /* over the blurred page behind an open modal */
   --orb-shade:      var(--black);   /* dark core at the edge of orb gradients */
   --orb-face:       var(--white);   /* avatar eyes, mouth and sheen */
   --text-on-status: var(--white);   /* icons on solid success / danger fills */

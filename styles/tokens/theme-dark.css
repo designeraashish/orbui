@@ -1,5 +1,5 @@
 /* ============================================================
-   THEME — DARK (default)
+   THEME — DARK
    Same token names, same order as theme-light.css.
    Activated by <html data-theme="dark">.
 
@@ -42,7 +42,7 @@
   --text-primary:   #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.78);
   --text-tertiary:  #9a9a9a;
-  --text-muted:     #7a7a7a;
+  --text-muted:     #848484; /* 4.6:1 on the lightest control (#1b1b1b), 4.9:1 on cards */
   --text-disabled:  #4a4a4a;
   --text-inverse:   #000000;
   --text-on-accent: #000000;
@@ -69,6 +69,20 @@
   --accent:         #ffffff;
   --accent-subtle:  rgba(255, 255, 255, 0.08);
   --accent-glow:    rgba(255, 255, 255, 0.14);
+  /* Lit data (answer cards): the answer reads as light, from ember to its brightest end. Swap these for your brand */
+  --lit-surface:    #1a1a1a;
+  --lit-from:       #ff3a1a;
+  --lit-mid:        #ff8f45;
+  --lit-to:         #fff0da;
+  --lit-high:       var(--lit-to);     /* litTone(): the strongest step and the weakest */
+  --lit-low:        var(--lit-from);
+  --lit-mark-text:  #111113;   /* On --lit-mid, in both themes */
+  --text-on-warning: #111111;   /* On the solid warning colour */
+  --lit-area:       rgba(255, 122, 47, 0.5);
+  --lit-glow-core:  rgba(255, 150, 70, 0.52);
+  --lit-glow:       rgba(255, 62, 24, 0.5);
+  --lit-glow-edge:  rgba(235, 36, 60, 0.16);
+  --lit-text-quiet: rgba(255, 255, 255, 0.84);
   --info:           var(--blue-300);
   --info-subtle:    rgba(95, 168, 255, 0.12);
   --success:        var(--green-500);
@@ -133,6 +147,7 @@
   --input-shadow:       none;
   --input-shadow-focus: none;
   --input-bg-focus:     var(--layer-control-hover);   /* a focused field steps up one layer */
+  --input-bg-focus-ground: var(--layer-control);   /* the same, for a field lying on the ground */
 
   --bubble-user-bg:   var(--layer-control);
   --bubble-user-text: var(--text-primary);
@@ -158,6 +173,7 @@
      white on an image stays white in light mode too. */
   --on-media:       var(--white);   /* lines, labels and icons over media */
   --media-shade:    var(--black);   /* scrims, shadows and label ink on media */
+  --modal-behind:   rgb(0 0 0 / 0.45);   /* over the blurred page behind an open modal */
   --orb-shade:      var(--black);   /* dark core at the edge of orb gradients */
   --orb-face:       var(--white);   /* avatar eyes, mouth and sheen */
   --text-on-status: var(--white);   /* icons on solid success / danger fills */

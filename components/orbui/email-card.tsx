@@ -17,12 +17,14 @@ export type EmailCardProps = Omit<AnswerProps<string>, "locked"> & {
   versions: EmailVersion[];
   /** Seconds in which sending can be undone. 0 sends at once. */
   undo?: number;
+  /** Said once it's answered. Defaults to “Sent to 2 people”: change it if your app does something else, such as saving a draft. */
+  sent?: string;
 };
 
 const BODY = "col-start-1 row-start-1 w-full whitespace-pre-wrap text-base leading-relaxed text-fg-secondary [overflow-wrap:anywhere]";
 
 /** An email the agent wrote for you. Type straight into it, or have it rewritten; sending can be undone for a few seconds. */
-export function EmailCard({ status = "ready", to, subject, versions, undo = 4, answer: given, onAnswer, className }: EmailCardProps) {
+export function EmailCard({ status = "ready", to, subject, versions, undo = 4, sent, answer: given, onAnswer, className }: EmailCardProps) {
   const m = useMotion();
   const [answer, setAnswer] = useAnswer(given, onAnswer);
   const ready = status === "ready";
@@ -46,7 +48,7 @@ export function EmailCard({ status = "ready", to, subject, versions, undo = 4, a
   }, [sending, undo]);
 
   return (
-    <AnswerCard className={className} label={`Email: ${subject}`} done={answer !== null} summary={`Sent to ${count(to.length, "person", "people")}`} detail={subject}>
+    <AnswerCard className={className} label={`Email: ${subject}`} done={answer !== null} summary={sent ?? `Sent to ${count(to.length, "person", "people")}`} detail={subject}>
       <AnswerHead
         ready={ready}
         action="working"

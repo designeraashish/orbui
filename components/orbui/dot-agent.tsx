@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { useMotion } from "@/lib/motion";
+import { motionSpec, useMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { cssColor } from "@/lib/webgl";
 
@@ -73,6 +73,7 @@ uniform float uSpin;
 uniform vec2 uTilt;
 uniform vec2 uPointer;
 uniform float uPush;
+uniform vec3 uTap;
 uniform float uPx;     // device pixels per unit
 uniform float uDot, uSize;    // image dot spacing, in units
 uniform vec3 uInk[5];      // five even stops, top to bottom
@@ -113,13 +114,14 @@ void main() {
   float side = cos(a - 0.35 - 0.5 * sin(uT * 0.23));
   // The arcs are not quite centred, so they open on one side and gather on the other
   r0 += inArc * ((which - 1.0) * 0.022 * side + 0.012 * sin(a * 2.0 + uT * 0.35 + which * 1.4));
+  r0 += .054*sin(3.*a+uT*.7)*sin(r0*7.-uT);
   vec3 p0 = vec3(cos(a) * r0, sin(a) * r0, (die.w - 0.5) * 0.22 * r0 + 0.05 * sin(a * 2.0 + uT * 0.3)) * 0.85;
   p0.yz = rot(0.16) * p0.yz;
   float glow = smoothstep(-1.0, 1.0, side);
   float outer = smoothstep(0.44, 1.0, r0);
-  float a0 = mix(0.09 + 0.18 * glow + 0.8 * outer * outer * die.w, 0.12 + (0.62 + 0.16 * which) * glow * glow, inArc);
+  float a0 = mix(0.14 + 0.24 * glow + 0.8 * outer * outer * die.w, 0.12 + (0.62 + 0.16 * which) * glow * glow, inArc);
   a0 *= smoothstep(0.24, 0.39, r0) * (1.0 - smoothstep(0.80, 1.14, r0 + 0.3 * (fract(die.x * 53.0) - 0.5)));
-  float g0 = mix(0.0038, 0.0112, outer * outer) * (0.6 + 0.75 * die.w * die.w) * (1.0 + 0.12 * inArc * which);
+  float g0 = mix(0.0058, 0.0138, outer * outer) * (0.6 + 0.75 * die.w * die.w) * (1.0 + 0.12 * inArc * which);
 
   // Listening: the voice lands on the front and rings outward
   float ang = acos(clamp(n.z, -1.0, 1.0));
@@ -237,10 +239,22 @@ void main() {
   vec2 s = p.xy * persp;
   alpha *= 1.0 - smoothstep(1.0, 1.38, max(abs(s.x), abs(s.y))) * step(0.001, uAway);
 
+  float rim = smoothstep(.45,.99,length(s));
+  float focus = exp(-abs(p.z-.09)*4.);
+  alpha *= 1.+uWa.x*focus*.68 + uWa.y*rim*uLevel + uWa.z*glint*.76
+    + uWb.x*inBeam*.66 + uWb.z*pulse*.94;
   // The cursor parts the dots
   vec2 d = s - uPointer;
   s += d / (length(d) + 0.02) * exp(-dot(d, d) * 11.0) * uPush * 0.17;
 
+  // A press sends a travelling crest through the cloud, independent of dragging.
+  float crest = 0.0;
+  if (uTap.z < 1.0) {
+    vec2 radial = s - uTap.xy;
+    float delta = length(radial) - 1.65 * uTap.z;
+    crest = exp(-70.0 * delta * delta) * (1.0 - uTap.z);
+    s += radial / (length(radial) + 0.02) * 0.095 * crest;
+  }
   gl_Position = vec4(s / ${OVERSCAN.toFixed(2)}, 0.0, 1.0);
   float small = (0.0052 + 0.0042 * aSeed.w) * mix(1.0, grain, uWa.z);
   // With fewer dots, the dust, beads and threads grow to make up for it
@@ -250,6 +264,7 @@ void main() {
   // Past 1, the picture's dots grow a quarter as fast, or they would fill it in
   float big = uDot * 1.04 * sqrt(cover) * persp * (min(uSize, 1.0) + max(uSize - 1.0, 0.0) * 0.25);
   vSize = max(mix(small, big, uWb.y) * uPx, 1.0);
+  vSize *= 1.0 + .42*focus*(uWa.x+uWa.z) + crest + 0.24 * uWa.y * uLevel;
   gl_PointSize = vSize + 1.0;
   vec2 down = rot(uTurn * uT * 0.18) * p.xy;
   float place = 4.0 * (1.0 - smoothstep(-0.85, 0.85, down.y + down.x * 0.35));
@@ -257,6 +272,9 @@ void main() {
   ink = mix(ink, uInk[2], clamp(place - 1.0, 0.0, 1.0));
   ink = mix(ink, uInk[3], clamp(place - 2.0, 0.0, 1.0));
   ink = mix(ink, uInk[4], clamp(place - 3.0, 0.0, 1.0));
+  // Split neutral light through the particle shell. Explicit palettes keep their colours.
+  vec3 prism = .58+.42*cos(vec3(.6,2.2,4.1)+3.*p.z+2.6*s.y+sin(uT*.4));
+  ink = mix(ink,ink*prism,(1.-uTint)*(1.-uWb.y)*(.78-.58*focus));
   // The picture in its own colours, or as light and dark of the dots' colour
   vec3 own = min(aCol * mix(1.3, 1.0, uLight), 1.0);
   vec3 toned = mix(ink * min(0.16 + 1.25 * lum, 1.0) + 0.35 * smoothstep(0.6, 1.0, lum), ink * (1.0 - 0.6 * (1.0 - lum) * (1.0 - lum)), uLight);
@@ -374,7 +392,7 @@ export function DotAgent({ state = "idle", level, image, size = 320, dots, dotSi
       const loc = (name: string) => gl.getUniformLocation(program, name);
       const at = {
         t: loc("uT"), wa: loc("uWa"), wb: loc("uWb"), level: loc("uLevel"), spin: loc("uSpin"), tilt: loc("uTilt"),
-        pointer: loc("uPointer"), push: loc("uPush"), px: loc("uPx"), dot: loc("uDot"), size: loc("uSize"), ink: loc("uInk"), turn: loc("uTurn"), tint: loc("uTint"), drift: loc("uDrift"), away: loc("uAway"), shape: loc("uShape"), light: loc("uLight"), picture: loc("uPicture"),
+        tap: loc("uTap"), pointer: loc("uPointer"), push: loc("uPush"), px: loc("uPx"), dot: loc("uDot"), size: loc("uSize"), ink: loc("uInk"), turn: loc("uTurn"), tint: loc("uTint"), drift: loc("uDrift"), away: loc("uAway"), shape: loc("uShape"), light: loc("uLight"), picture: loc("uPicture"),
       };
 
       // One dot per cell of the 3:4 picture. A new count refills the buffers in place, so nothing restarts
@@ -472,6 +490,7 @@ export function DotAgent({ state = "idle", level, image, size = 320, dots, dotSi
       const speed = STATES.map(() => 0);
       const tilt = { x: 0, y: 0 };
       const aim = { x: 0, y: 0 };
+      const tap = { x: 0, y: 0, age: 1 };
       const pointer = { x: 9, y: 9, on: 0, push: 0 };
       const drag = { id: -1, x: 0, v: 0 };
       let time = 3;
@@ -499,7 +518,7 @@ export function DotAgent({ state = "idle", level, image, size = 320, dots, dotSi
         last = now;
         const dt = real * spec.tempo * props.speed;
         time += dt;
-        const stiffness = 3.6;
+        const stiffness = 4 / motionSpec.spring.layout.visualDuration;
         STATES.forEach((s, i) => {
           const goal = Number(s === props.state);
           if (reduce) {
@@ -521,7 +540,8 @@ export function DotAgent({ state = "idle", level, image, size = 320, dots, dotSi
             : props.state === "listening"
               ? 0.2 + 0.7 * Math.abs(Math.sin(t / 330) * Math.sin(t / 140 + 1))
               : 0.1;
-        const heard = (typeof props.level === "object" ? props.level?.current : props.level) ?? simulated;
+        const input = typeof props.level === "object" ? props.level?.current : props.level;
+        const heard = typeof input === "number" && Number.isFinite(input) ? Math.max(0, Math.min(1, input)) : simulated;
         voice += (heard - voice) * (reduce ? 1 : 1 - Math.exp(-real * 12));
 
         if (drag.id < 0) {
@@ -549,6 +569,8 @@ export function DotAgent({ state = "idle", level, image, size = 320, dots, dotSi
         gl.uniform1f(at.shape, SHAPES.indexOf(props.shape));
         gl.uniform1f(at.spin, spin);
         gl.uniform2f(at.tilt, reduce ? 0 : tilt.x, reduce ? 0 : tilt.y);
+        tap.age = props.interactive && !reduce ? Math.min(1, tap.age + real / motionSpec.spring.emphasis.visualDuration) : 1;
+        gl.uniform3f(at.tap, tap.x, tap.y, tap.age);
         gl.uniform2f(at.pointer, pointer.x, pointer.y);
         gl.uniform1f(at.push, reduce ? 0 : pointer.push);
         gl.clearColor(0, 0, 0, 0);
@@ -585,10 +607,14 @@ export function DotAgent({ state = "idle", level, image, size = 320, dots, dotSi
         }
       };
       const down = (e: PointerEvent) => {
-        if (!live.current.interactive) return;
+        if (reduce || !live.current.interactive || !e.isPrimary || e.button !== 0) return;
         drag.id = e.pointerId;
         drag.x = e.clientX;
         drag.v = 0;
+        move(e);
+        tap.x = pointer.x;
+        tap.y = pointer.y;
+        tap.age = 0;
         el.setPointerCapture(e.pointerId);
       };
       const up = (e: PointerEvent) => {

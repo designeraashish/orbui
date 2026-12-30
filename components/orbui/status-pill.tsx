@@ -66,7 +66,7 @@ function Ellipsis() {
           key={i}
           className="text-fg-muted"
           animate={m.reduce ? { opacity: 0.6 } : { opacity: [0.15, 1, 1, 0.15] }}
-          transition={m.loop("breathe", { times: [0, 0.2, 0.75, 1], delay: i * 0.18 * m.scale, ease: m.spec.ease.out })}
+          transition={m.loop("breathe", { times: [0, 0.2, 0.75, 1], delay: m.stagger(3 * i), ease: m.spec.ease.out })}
         >
           .
         </motion.span>
