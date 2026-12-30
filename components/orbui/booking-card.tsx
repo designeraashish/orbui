@@ -83,9 +83,9 @@ export function BookingCard({ status = "ready", days, suggested, length = 45, fr
             }
       }
     >
-      <AnswerHead ready={ready} action="planning" doing="Reading your calendar" note={day.full} className="pb-5 [&>div:first-child]:min-h-[3.125rem]">
+      <AnswerHead ready={ready} action="planning" doing="Reading your calendar" note={day.full} big className="pb-5">
         <span className="flex items-end gap-2.5">
-          <AnimatedNumber value={slot.start} format={clock} className="text-6xl" />
+          <AnimatedNumber value={slot.start} format={clock} />
           <span className="flex items-end gap-1.5 pb-[3px] text-2xl leading-none text-fg-tertiary">
             <span className="leading-none">to</span>
             <AnimatedNumber value={slot.start + length} format={clock} />
@@ -106,7 +106,7 @@ export function BookingCard({ status = "ready", days, suggested, length = 45, fr
               aria-label={none ? `${d.full}, no free time` : d.full}
               disabled={!ready || none}
               onClick={() => setHeld({ day: d.id, start: nearest(free[d.id], slot.start) })}
-              className={cn("press transition-ui min-w-0 rounded-control py-2 text-center", on && ready ? "bg-chip-hover text-fg" : "text-fg-tertiary enabled:hover:bg-fill enabled:hover:text-fg", none && ready && "line-through opacity-40")}
+              className={cn("press transition-ui min-w-0 rounded-control py-2 text-center chosen-fill", ready && "before:bg-chip-selected", on && ready ? "text-fg" : "text-fg-tertiary enabled:hover:bg-fill enabled:hover:text-fg", none && ready && "line-through opacity-40")}
             >
               <AnswerSlot ready={ready} index={i + 1} bar="50%" className="justify-items-center">
                 <span className="block text-xs">{d.weekday}</span>
@@ -153,7 +153,7 @@ export function BookingCard({ status = "ready", days, suggested, length = 45, fr
           animate={{ x: `${((slot.start - from) / length) * 100}%`, opacity: ready ? 1 : 0 }}
           transition={m.reduce ? { duration: 0 } : m.spring("micro")}
         >
-          <span className="flex h-full items-center justify-center gap-[3px] rounded-item bg-btn-solid text-btn-solid-fg">
+          <span className="flex h-full items-center justify-center gap-[3px] rounded-item bg-lit-x text-btn-solid-fg">
             <span className="h-3.5 w-[1.5px] rounded-full bg-current opacity-40" />
             <span className="h-3.5 w-[1.5px] rounded-full bg-current opacity-40" />
           </span>

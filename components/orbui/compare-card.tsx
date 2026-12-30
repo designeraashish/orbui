@@ -1,13 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useState } from "react";
 import { AnimatedNumber } from "@/components/orbui/animated-number";
 import { AnswerButton, AnswerCard, AnswerFoot, AnswerHead, AnswerSlot, AnswerSwap, money, useAnswer, type AnswerProps } from "@/components/orbui/answer-card";
-import { useMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-export type CompareItem = { id: string; name: string; note?: string; /** Rolls in the last row as the choice moves. */ total?: number };
+export type CompareItem = { id: string; name: string; note?: string; /** A photo above the name, 4:3. Give one to every item or to none. */ image?: string; /** Rolls in the last row as the choice moves. */ total?: number };
 export type CompareRow = {
   id: string;
   label: string;
@@ -34,7 +32,6 @@ export type CompareCardProps = AnswerProps<string> & {
  * to whichever option wins it; press a column to overrule it.
  */
 export function CompareCard({ status = "ready", items, rows, matters: first = rows[0]?.id, currency, totalNote, answer: given, onAnswer, locked, className }: CompareCardProps) {
-  const m = useMotion();
   const [answer, setAnswer] = useAnswer(given, onAnswer);
   const ready = status === "ready";
   const [matters, setMatters] = useState<string | null>(first);
@@ -43,6 +40,7 @@ export function CompareCard({ status = "ready", items, rows, matters: first = ro
   const at = answer === null ? lit : Math.max(0, items.findIndex((it) => it.id === answer));
   const item = items[at];
   const reason = rows.find((r) => r.id === matters)?.why ?? "Your choice";
+  const photos = items.some((it) => it.image);
   const cols = { gridTemplateColumns: `var(--label) repeat(${items.length}, minmax(0, 1fr))` };
   const overrule = (i: number) => {
     if (!ready) return;
@@ -59,21 +57,24 @@ export function CompareCard({ status = "ready", items, rows, matters: first = ro
         </AnswerHead>
 
         <div className="relative">
-          {/* The light: one column wide, so moving by 100% lands on the next one */}
-          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[var(--label)] right-0">
-            <motion.div
-              className="h-full rounded-control bg-chip"
-              style={{ width: `${100 / items.length}%` }}
-              initial={false}
-              animate={{ x: `${at * 100}%`, opacity: ready ? 1 : 0 }}
-              transition={m.reduce ? { duration: 0 } : m.spring("layout")}
-            />
+          {/* The light: every column has its own, and only the chosen one is lit */}
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[var(--label)] right-0 flex">
+            {items.map((it, i) => (
+              <span key={it.id} data-on={ready && i === at} className="chosen-fill flex-1 rounded-control before:bg-chip-selected" />
+            ))}
           </div>
 
           <div className="relative grid items-stretch" style={cols}>
             {items.map((it, i) => (
-              <button key={it.id} style={{ gridColumn: i + 2 }} type="button" disabled={!ready} aria-pressed={i === at} title={it.name} onClick={() => overrule(i)} className="press-row transition-ui min-w-0 rounded-control px-3 pb-2 pt-3 text-left">
-                <AnswerSlot ready={ready} index={i + 1} bar="70%">
+              <button key={it.id} style={{ gridColumn: i + 2 }} type="button" disabled={!ready} aria-pressed={i === at} title={it.name} onClick={() => overrule(i)} className={cn("press-row transition-ui flex min-w-0 flex-col justify-start rounded-control pb-2 text-left", photos ? "gap-2.5 p-1.5" : "px-3 pt-3")}>
+                {photos && (
+                  <span className="block aspect-[4/3] w-full overflow-hidden rounded-item bg-well">
+                    {/* The name is right under it, so the photo itself is not read out */}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- plain img, so the card works in any React app */}
+                    {it.image && <img src={it.image} alt="" draggable={false} onError={(e) => (e.currentTarget.style.visibility = "hidden")} className={cn("transition-ui size-full object-cover", !ready && "opacity-0")} />}
+                  </span>
+                )}
+                <AnswerSlot ready={ready} index={i + 1} bar="70%" className={photos ? "px-1.5" : undefined}>
                   <span className={cn("transition-ui line-clamp-2 text-sm font-medium leading-snug [overflow-wrap:anywhere]", i === at ? "text-fg" : "text-fg-tertiary")}>{it.name}</span>
                 </AnswerSlot>
               </button>

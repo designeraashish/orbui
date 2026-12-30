@@ -1,6 +1,6 @@
 # OrbUI free components
 
-25 animated React components for AI interfaces: orbs, agent faces, agent states, AI backgrounds and answer cards, plus the small parts they import. They are the free part of [OrbUI](https://orbui.dev), where you can see each one moving.
+26 animated React components for AI interfaces: orbs, agent faces, agent states, AI backgrounds and answer cards, plus the small parts they import. They are the free part of [OrbUI](https://orbui.dev), where you can see each one moving.
 
 Built with React, Tailwind CSS v4 and [Motion](https://motion.dev). MIT licensed.
 
@@ -45,6 +45,7 @@ Built with React, Tailwind CSS v4 and [Motion](https://motion.dev). MIT licensed
 - [Compare Card](https://orbui.dev/components/compare-card): Options side by side with the agent’s pick lit. Say what matters most and the light moves to the option that wins it.
 - [Booking Card](https://orbui.dev/components/booking-card): Your days with the meetings already on them. Slide the block along and it only stops where you’re free.
 - [Email Card](https://orbui.dev/components/email-card): An email your agent wrote. Type straight into it or have it rewritten, and take it back for a few seconds after sending.
+- [Plan Card](https://orbui.dev/components/plan-card): A day your agent planned, yours to adjust. Swap a stop for its other idea or drop it, and every time after it moves.
 
 ## Set up
 
@@ -72,7 +73,7 @@ import { VoiceOrb } from "@/components/orbui/voice-orb";
 
 ## More components
 
-OrbUI has 293 components. The other 268 come with [OrbUI Pro](https://orbui.dev/pricing) and are not in this repository.
+OrbUI has 308 components. The other 282 come with [OrbUI Pro](https://orbui.dev/pricing) and are not in this repository.
 
 ## License
 

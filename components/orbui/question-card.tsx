@@ -95,14 +95,14 @@ export function QuestionCard({ status = "ready", question, options, other = true
               onClick={() => pick(o)}
               whileTap={!ready ? undefined : m.press}
               transition={m.spring("micro")}
-              className={cn(row, "min-h-13 py-2", on ? "bg-btn-solid text-btn-solid-fg" : "text-fg enabled:hover:bg-fill", lit && !on && "opacity-40")}
+              className={cn(row, "min-h-13 py-2 chosen-fill before:bg-chip-selected", on ? "text-fg" : "text-fg enabled:hover:bg-fill", lit && !on && "opacity-40")}
             >
               <Key on={on} n={i + 1} />
               <AnswerSlot ready={ready} index={i + 1} bar={`${[52, 38, 60, 45][i % 4]}%`}>
                 <span className="block truncate font-medium leading-snug" title={o.label}>
                   {o.label}
                 </span>
-                {o.hint && <span className={cn("mt-0.5 block truncate text-sm", on ? "opacity-70" : "text-fg-tertiary")}>{o.hint}</span>}
+                {o.hint && <span className={"mt-0.5 block truncate text-sm text-fg-tertiary"}>{o.hint}</span>}
               </AnswerSlot>
             </motion.button>
           );

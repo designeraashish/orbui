@@ -113,6 +113,7 @@
   --motion-duration-slower: 400ms;  /* modals, drawers, sheets, toasts only */
   --motion-press-scale: 0.97;      /* anything pressable */
   --motion-press-row:   0.99;      /* wide rows */
+  --motion-chosen-from: 0.92;      /* a chosen fill starts at this size */
   --disabled-opacity:   0.4;       /* every disabled control, one look; never a colour swap */
   /* Overlays (mirror motionSpec.overlay / .menu in src/lib/motion.tsx) */
   --motion-overlay-distance: 20px;  /* modals rise this far */
@@ -133,4 +134,25 @@
   --motion-cursor-click:          1.1s;  /* agent click ripple */
   --motion-highlight-fade:        0.9s;  /* applied text highlight fading out… */
   --motion-highlight-fade-delay:  0.5s;  /* …after this hold */
+
+  /* ── LANDING SECTIONS ──
+     Always light, so these hold in both themes. Named by what they mean, not by hue.
+     Every value and where it comes from: docs/sections.md. Checked by `npm run check:sections`. */
+  --section-ink:          #0c0e12;  /* text, main buttons */
+  --section-ink-hover:    #2b303a;
+  --section-soft:         #525966;  /* second text: 4.8:1 on the darkest ground */
+  --section-on-ink-soft:  #9aa4b6;  /* second text on ink */
+  --section-sheet:        #ffffff;  /* cards, and text on ink */
+  --section-paper:        #eaeef5;  /* flat ground */
+  --section-mist-from:    #f4f6fa;  /* lit ground, top and foot */
+  --section-mist-to:      #cdd6e6;
+  --section-tray:         #eef1f6;  /* a control or empty bar on a sheet */
+  --section-tray-hover:   #dfe5ef;
+  --section-rule:         rgb(12 14 18 / 0.12);
+  --section-now:          #ff4f1f;  /* what matters now. A fill, never text on a light ground */
+  --section-now-hover:    #ff7049;
+  --section-now-soft:     #ffd3c5;
+  --section-agent:        #2b55ff;  /* what the AI did */
+  --section-agent-deep:   #1f45dc;  /* the same, as text */
+  --section-agent-soft:   #d9e1ff;
 }

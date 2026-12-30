@@ -46,12 +46,14 @@ export type AnswerCardProps = {
   detail?: string;
   /** Opens the card again. Leave it out when the answer can't be taken back, such as a sent email. */
   onChange?: () => void;
+  /** The light at the card's foot, once the answer is ready. Every card has it; `false` turns it off. */
+  lit?: boolean;
   className?: string;
   children: ReactNode;
 };
 
 /** The surface. Once answered it folds into one line that says what was chosen, so a long chat stays short. */
-export function AnswerCard({ label, done, summary, detail, onChange, className, children }: AnswerCardProps) {
+export function AnswerCard({ label, done, summary, detail, onChange, lit, className, children }: AnswerCardProps) {
   const m = useMotion();
   const line = useRef<HTMLDivElement>(null);
   const wasDone = useRef(done);
@@ -70,7 +72,7 @@ export function AnswerCard({ label, done, summary, detail, onChange, className, 
   }, [done]);
 
   return (
-    <div role="group" aria-label={label} className={cn("@container w-full overflow-hidden rounded-card bg-card text-base", className)}>
+    <div role="group" aria-label={label} data-folded={done || undefined} data-glow={lit === false ? "off" : undefined} className={cn("card-lit @container w-full overflow-hidden rounded-card bg-card text-base", className)}>
       <AnimatePresence>
         {done ? (
           <motion.div key="line" className="overflow-hidden" {...fold}>
@@ -107,6 +109,7 @@ export function AnswerHead({
   action = "thinking",
   doing,
   note,
+  big = false,
   className,
   children,
 }: {
@@ -115,16 +118,18 @@ export function AnswerHead({
   /** Said while loading, e.g. “Reading your calendar”. */
   doing: string;
   note?: ReactNode;
+  /** The answer is one number on its own: a price, a time, a saving. */
+  big?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   const m = useMotion();
   return (
-    <div className={cn("px-3 pb-4 pt-3", className)}>
-      <div className="grid min-h-7 grid-cols-[minmax(0,1fr)] items-center *:[grid-area:1/1]">
+    <div data-answer-ready={ready || undefined} className={cn("px-3 pb-4 pt-3", className)}>
+      <div className={cn("grid grid-cols-[minmax(0,1fr)] items-center *:[grid-area:1/1]", big ? "min-h-[3.125rem]" : "min-h-7")}>
         <AnimatePresence initial={false}>
           {ready ? (
-            <motion.div key="title" {...m.fadeUp(m.distance.sm)} className="min-w-0 text-balance text-2xl font-light tracking-tight text-fg [overflow-wrap:anywhere]">
+            <motion.div key="title" {...m.fadeUp(m.distance.sm)} className={cn("min-w-0 text-balance font-light tracking-tight text-fg [overflow-wrap:anywhere]", big ? "text-6xl" : "text-2xl")}>
               {children}
             </motion.div>
           ) : (
@@ -188,7 +193,7 @@ export function AnswerSwap({ children }: { children: string }) {
   return (
     <span className="grid grid-cols-[minmax(0,1fr)] *:[grid-area:1/1]">
       <AnimatePresence initial={false}>
-        <motion.span key={children} className="min-w-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: m.tween(0.08) }} transition={m.tween("base")}>
+        <motion.span key={children} className="min-w-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: m.tween("fast") }} transition={m.tween("base")}>
           {children}
         </motion.span>
       </AnimatePresence>
@@ -228,7 +233,8 @@ export function AnswerButton({
       transition={m.spring("micro")}
       className={cn(
         "transition-ui h-9 shrink-0 rounded-button px-3.5 text-sm disabled:pointer-events-none disabled:opacity-(--disabled-opacity)",
-        primary ? "btn-primary px-4 font-medium" : pressed ? "bg-chip-hover text-fg" : quiet ? "text-fg-tertiary hover:bg-fill hover:text-fg" : "bg-chip text-fg hover:bg-chip-hover",
+        pressed !== undefined && "chosen-fill before:bg-chip-selected",
+        primary ? "btn-primary px-4 font-medium" : pressed ? "text-fg" : quiet ? "text-fg-tertiary hover:bg-fill hover:text-fg" : "bg-chip text-fg hover:bg-chip-hover",
         className,
       )}
     >
@@ -258,6 +264,10 @@ export function AnswerCheck({ className, draw = false }: { className?: string; d
 
 /** A solid tone between the card and the text color, for surfaces that pass over others: fills are see-through. */
 export const tone = (percent: number) => `color-mix(in oklab, var(--text-primary) ${percent}%, var(--card-bg))`;
+
+/** A step on the lit ramp, for data with several parts: 100 stands out most, 0 least, in both themes. */
+export const litTone = (percent: number) =>
+  percent > 50 ? `color-mix(in oklab, var(--lit-high) ${(percent - 50) * 2}%, var(--lit-mid))` : `color-mix(in oklab, var(--lit-mid) ${percent * 2}%, var(--lit-low))`;
 
 /** A 16px line icon from one path. */
 export function AnswerIcon({ d, className }: { d: string; className?: string }) {
